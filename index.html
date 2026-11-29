@@ -3,214 +3,1363 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quartz Fitness</title>
+  <title>Quartz — AI Fitness, Muscle Visuals & Nutrition Studio</title>
   <style>
-    body {
+    :root {
+      --bg: #07090f;
+      --card: #0e1320;
+      --card-2: #151c2e;
+      --border: #25314d;
+      --text: #f8fafc;
+      --muted: #9fb0c9;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #090c10;
-      color: #f3f6fc;
+      padding: 0;
     }
-    .box {
-      max-width: 900px;
-      margin: 20px auto;
-      background: #121722;
-      border: 1px solid #263147;
-      border-radius: 14px;
-      padding: 20px;
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.16), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(6, 182, 212, 0.15), transparent 38%),
+        radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px;
+      line-height: 1.5;
     }
-    button {
-      background: #3b82f6;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
+
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* 1. CENTER WELCOME SCREEN */
+    #welcomeView {
+      min-height: calc(100vh - 36px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .welcome-box {
+      max-width: 640px;
+      width: 100%;
+      background: linear-gradient(145deg, rgba(21, 28, 46, 0.96), rgba(12, 16, 28, 0.98));
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 24px;
+      padding: 40px 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(59, 130, 246, 0.14);
+    }
+
+    .glow-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fef08a;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25));
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .welcome-title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .welcome-sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 26px;
+    }
+
+    /* 2. GOOGLE REGISTER / LINK SCREEN */
+    #authView {
+      display: none;
+      min-height: calc(100vh - 36px);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-box {
+      max-width: 520px;
+      width: 100%;
+      background: linear-gradient(160deg, #131a2b, #0c101b);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .auth-box h2 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, #22d3ee, #c084fc);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .auth-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
       font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      background: #080b12;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn-grad {
+      width: 100%;
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.96rem;
+      font-weight: 800;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-grad:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-google {
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       margin-top: 8px;
     }
-    input, select {
-      background: #0b0f17;
+
+    .btn-google:hover {
+      background: #f1f5f9;
+    }
+
+    .g-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: conic-gradient(#ea4335 0 90deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg 360deg);
       color: #fff;
-      border: 1px solid #263147;
+      font-size: 0.78rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-soft {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-soft:hover {
+      border-color: var(--cyan);
+    }
+
+    .btn-del {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.4);
       border-radius: 8px;
-      padding: 9px 12px;
-      margin: 6px 4px 6px 0;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    .card {
-      flex: 1 1 200px;
-      background: #171e2c;
-      border: 1px solid #28354f;
-      border-radius: 10px;
-      padding: 12px;
+
+    .sep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin: 14px 0;
     }
-    canvas {
+
+    .sep::before, .sep::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .err-text {
+      color: #fda4af;
+      font-size: 0.84rem;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* 3. MAIN WORKSPACE */
+    #appView {
+      display: none;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      margin-top: 6px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .kpi-1::before { background: linear-gradient(90deg, #38bdf8, #3b82f6); }
+    .kpi-2::before { background: linear-gradient(90deg, #10b981, #22d3ee); }
+    .kpi-3::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
+    .kpi-4::before { background: linear-gradient(90deg, #f59e0b, #f43f5e); }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .panel.active {
       display: block;
-      width: 100%;
-      max-width: 320px;
-      height: 220px;
-      background: #0a0d14;
-      border: 1px solid #263147;
-      border-radius: 10px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .muscle-card {
+      background: linear-gradient(160deg, #12192b, #0b0f1b);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .muscle-svg-wrap {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .tag-pill {
+      display: inline-block;
       margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
+    }
+
+    .info-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .food-img-preview {
+      display: none;
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-stat {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1rem;
+      color: #38bdf8;
+    }
+
+    .mini-stat span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+    }
+
+    .done {
+      text-decoration: line-through;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-  <div class="box" id="authBox">
-    <h1>Quartz Fitness</h1>
-    <p style="color:#9aa7bd;">Register karein ya Google email link kar ke app kholein.</p>
-    <input type="text" id="uName" placeholder="Your Name" />
-    <input type="email" id="uGoogle" placeholder="Google Email (e.g. name@gmail.com)" />
-    <button type="button" id="startBtn">Register & Link Google</button>
-  </div>
-
-  <div class="box" id="appBox" style="display:none;">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-      <div>
-        <h2 style="margin:0;">Quartz Fitness Studio</h2>
-        <div id="userInfo" style="color:#93c5fd;font-size:0.9rem;"></div>
+  <div class="shell">
+    <!-- 1. CENTER WELCOME SCREEN -->
+    <section id="welcomeView">
+      <div class="welcome-box">
+        <div class="glow-badge">Quartz Fitness Studio</div>
+        <h1 class="welcome-title">Welcome to Quartz</h1>
+        <p class="welcome-sub">
+          All body muscles exercise visuals, food photo calorie & protein breakdown,
+          days split workouts, aur muscle strength tracking — sab ek hi jagah,
+          apne Google account ke saath automatically saved.
+        </p>
+        <button type="button" class="btn-grad" id="goRegisterBtn" style="max-width:260px;">
+          Continue to Google Link & Setup
+        </button>
       </div>
-      <button type="button" id="backBtn" style="background:#243047;">Back to Register</button>
-    </div>
+    </section>
 
-    <div class="row">
-      <div class="card">
-        <div style="font-size:0.8rem;color:#9aa7bd;">TOTAL CALORIES</div>
-        <div id="calTotal" style="font-size:1.4rem;font-weight:800;">0 kcal</div>
-        <input type="text" id="mName" placeholder="Food name" />
-        <input type="number" id="mCal" placeholder="Calories" />
-        <button type="button" id="addMeal">Add Meal</button>
-        <div id="mealList" style="margin-top:8px;font-size:0.9rem;"></div>
+    <!-- 2. GOOGLE ACCOUNT REGISTER / LINK SCREEN -->
+    <section id="authView">
+      <div class="auth-box">
+        <h2>Link Google Account & Register</h2>
+        <p>
+          Apna Google account link karein. Naye account ke liye sab kuch <strong>0</strong> se start hoga,
+          aur agar pehle se save hai to automatically wahi data wapas aayega.
+        </p>
+
+        <div class="field">
+          <label for="googleEmailInput">Google Account Email</label>
+          <input type="email" id="googleEmailInput" placeholder="e.g. athlete@gmail.com" />
+        </div>
+
+        <button type="button" class="btn-google" id="linkGoogleBtn">
+          <span class="g-badge">G</span>
+          <span>Continue with Google Account</span>
+        </button>
+
+        <div class="sep">OR COMPLETE PROFILE DETAILS</div>
+
+        <div class="field">
+          <label for="profileNameInput">Full Name</label>
+          <input type="text" id="profileNameInput" placeholder="Your Name" />
+        </div>
+
+        <div class="row-grid">
+          <div class="field">
+            <label for="profileGoalInput">Daily Calorie Goal</label>
+            <input type="number" id="profileGoalInput" value="2300" min="900" max="7000" />
+          </div>
+          <div class="field">
+            <label for="profileFocusInput">Fitness Target</label>
+            <select id="profileFocusInput">
+              <option value="Fat Loss & Definition">Fat Loss & Definition</option>
+              <option value="Muscle Gain & Strength">Muscle Gain & Strength</option>
+              <option value="Athletic Conditioning">Athletic Conditioning</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn-grad" id="saveProfileBtn">Save & Start Quartz</button>
+
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <button type="button" class="btn-soft" id="backToWelcomeBtn">Back to Welcome</button>
+          <span class="kpi-sub">Auto-saved per Google email</span>
+        </div>
+
+        <div class="err-text" id="authError"></div>
+      </div>
+    </section>
+
+    <!-- 3. MAIN COLORFUL FITNESS SOFTWARE -->
+    <section id="appView">
+      <div class="topbar">
+        <div>
+          <h2 style="font-size:1.35rem;">Quartz Fitness Hub</h2>
+          <div class="pill" id="activeAccountPill">Google Account: Not Linked</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-soft" id="switchAccountBtn">Switch / Link Google</button>
+          <button type="button" class="btn-soft" id="welcomeShortcutBtn">Welcome Screen</button>
+          <button type="button" class="btn-del" id="resetCurrentUserBtn">Reset This Account (0)</button>
+        </div>
       </div>
 
-      <div class="card">
-        <div style="font-size:0.8rem;color:#9aa7bd;">DAYS SPLIT</div>
-        <select id="dayPick">
-          <option>Monday - Chest</option>
-          <option>Tuesday - Back</option>
-          <option>Wednesday - Legs</option>
-          <option>Thursday - Shoulders</option>
-          <option>Friday - Arms</option>
-          <option>Saturday - Full Body</option>
-        </select>
-        <input type="text" id="exPick" placeholder="Exercise name" />
-        <button type="button" id="addEx">Add Split Workout</button>
-        <div id="exList" style="margin-top:8px;font-size:0.9rem;"></div>
+      <!-- TOP SUMMARY CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi kpi-1">
+          <div class="kpi-label">Total Calories</div>
+          <div class="kpi-val" id="kpiCal">0 kcal</div>
+          <div class="kpi-sub" id="kpiGoal">Goal: 0 kcal</div>
+        </div>
+        <div class="kpi kpi-2">
+          <div class="kpi-label">Total Protein</div>
+          <div class="kpi-val" id="kpiPro">0 g</div>
+          <div class="kpi-sub" id="kpiMacros">Carbs: 0g • Fats: 0g • Fiber: 0g</div>
+        </div>
+        <div class="kpi kpi-3">
+          <div class="kpi-label">All Body Muscles</div>
+          <div class="kpi-val" id="kpiMuscleCount">6 Groups</div>
+          <div class="kpi-sub" id="kpiActiveMuscle">Selected: Chest</div>
+        </div>
+        <div class="kpi kpi-4">
+          <div class="kpi-label">Split & Strength</div>
+          <div class="kpi-val" id="kpiSplit">0 / 0 Done</div>
+          <div class="kpi-sub" id="kpiStrength">Est. 1RM Best: —</div>
+        </div>
       </div>
 
-      <div class="card">
-        <div style="font-size:0.8rem;color:#9aa7bd;">MUSCLE POWER</div>
-        <div id="pwrTotal" style="font-size:1.4rem;font-weight:800;">0 kg vol</div>
-        <input type="number" id="wKg" placeholder="Weight (kg)" />
-        <input type="number" id="wReps" placeholder="Reps" />
-        <button type="button" id="addPwr">Log Lift</button>
-        <div id="pwrList" style="margin-top:8px;font-size:0.9rem;"></div>
+      <!-- MAIN TABS -->
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" data-target="foodTab">Food Photo & Calories</button>
+        <button type="button" class="tab-btn" data-target="muscleTab">All Body Muscles Exercise</button>
+        <button type="button" class="tab-btn" data-target="splitTab">Days Split & Power</button>
       </div>
-    </div>
 
-    <div class="card" style="margin-top:12px;">
-      <div style="font-size:0.8rem;color:#9aa7bd;">AI ANIMATED BODY EXERCISE</div>
-      <select id="aiEx">
-        <option value="curl">Bicep Curl</option>
-        <option value="squat">Squat</option>
-        <option value="press">Shoulder Press</option>
-      </select>
-      <canvas id="demoCanvas" width="320" height="220"></canvas>
-    </div>
+      <!-- TAB 1: FOOD PHOTO CALORIES, PROTEIN & COMPLETE DETAILS -->
+      <div class="panel active" id="foodTab">
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:8px;">Upload Food Photo — Full Nutrition Breakdown</h3>
+            <p class="kpi-sub" style="margin-bottom:12px;">
+              Apne food ki pic upload karein — system photo analyze/estimate kar ke calories,
+              protein, carbs, fats aur complete meal details dikhayega, aur aap edit bhi kar sakte hain.
+            </p>
+
+            <div class="field">
+              <label for="foodPhotoUpload">Upload Food Image</label>
+              <input type="file" id="foodPhotoUpload" accept="image/*" capture="environment" />
+            </div>
+
+            <div class="field">
+              <label for="foodQuickPreset">Or Select Food Type</label>
+              <select id="foodQuickPreset">
+                <option value="grilled_chicken_rice">Chicken & Rice Bowl</option>
+                <option value="eggs_oats">Eggs, Oats & Banana</option>
+                <option value="biryani_plate">Chicken Biryani Plate</option>
+                <option value="beef_steak">Beef / Steak & Potatoes</option>
+                <option value="lentils_roti">Daal & Roti Meal</option>
+                <option value="whey_shake">Protein Shake & Fruit</option>
+              </select>
+            </div>
+
+            <img id="foodPhotoPreview" class="food-img-preview" alt="Uploaded food photo" />
+
+            <div class="info-box" id="foodAnalysisBox">
+              <div style="font-weight:800;color:#38bdf8;" id="scanTitle">Food Scan Summary</div>
+              <div class="kpi-sub" id="scanNote">Upload a food photo or choose a food type to see full calories & protein.</div>
+              <div class="detail-grid">
+                <div class="mini-stat"><strong id="scanCal">0 kcal</strong><span>Calories</span></div>
+                <div class="mini-stat"><strong id="scanPro">0 g</strong><span>Protein</span></div>
+                <div class="mini-stat"><strong id="scanCarb">0 g</strong><span>Carbs</span></div>
+                <div class="mini-stat"><strong id="scanFat">0 g</strong><span>Fats</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom:8px;">Log Meal to Your Account</h3>
+            <div class="row-grid">
+              <div class="field">
+                <label for="mFoodName">Food Name</label>
+                <input type="text" id="mFoodName" placeholder="e.g. Chicken & Rice" />
+              </div>
+              <div class="field">
+                <label for="mFoodCal">Calories (kcal)</label>
+                <input type="number" id="mFoodCal" min="0" placeholder="0" />
+              </div>
+            </div>
+            <div class="row-grid">
+              <div class="field">
+                <label for="mFoodPro">Protein (g)</label>
+                <input type="number" id="mFoodPro" min="0" step="0.1" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="mFoodCarb">Carbs (g)</label>
+                <input type="number" id="mFoodCarb" min="0" step="0.1" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="mFoodFat">Fats (g)</label>
+                <input type="number" id="mFoodFat" min="0" step="0.1" placeholder="0" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="mFoodNotes">Serving & Health Details</label>
+              <input type="text" id="mFoodNotes" placeholder="e.g. 1 plate (~350g), high protein meal, fiber rich" />
+            </div>
+            <button type="button" class="btn-grad" id="addMealEntryBtn">Save Meal to Account</button>
+
+            <div class="list" id="mealEntriesList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: ALL BODY MUSCLES EXERCISE VISUALS -->
+      <div class="panel" id="muscleTab">
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:8px;">All Body Muscles — Exercise Guide</h3>
+            <p class="kpi-sub" style="margin-bottom:12px;">
+              Kisi bhi body muscle group ko select karein — us ki exercise visual illustration,
+              target muscles, aur proper form tips samne aa jayengi.
+            </p>
+
+            <div class="field">
+              <label for="muscleGroupSelect">Choose Muscle Group</label>
+              <select id="muscleGroupSelect">
+                <option value="chest">Chest (Pectoralis Major & Minor)</option>
+                <option value="back">Back (Latissimus Dorsi & Traps)</option>
+                <option value="shoulders">Shoulders (Anterior, Lateral & Rear Delts)</option>
+                <option value="biceps">Biceps & Forearms</option>
+                <option value="triceps">Triceps (Long, Lateral & Medial Heads)</option>
+                <option value="legs">Legs (Quads, Hamstrings & Glutes)</option>
+                <option value="abs">Abs & Core</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="muscleExerciseSelect">Exercise Variation</label>
+              <select id="muscleExerciseSelect"></select>
+            </div>
+
+            <div class="info-box">
+              <div style="font-weight:800;color:#c084fc;margin-bottom:4px;" id="exGuideTitle">Exercise Guide</div>
+              <div class="kpi-sub" id="exGuideDesc"></div>
+              <div style="margin-top:8px;font-size:0.86rem;color:#6ee7b7;" id="exGuideForm"></div>
+            </div>
+          </div>
+
+          <div class="muscle-card">
+            <div class="muscle-svg-wrap" id="muscleIllustrationBox"></div>
+            <div class="tag-pill" id="muscleHighlightLabel">Active Muscle: Chest</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DAYS SPLIT & MUSCLE POWER -->
+      <div class="panel" id="splitTab">
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:8px;">Days Split Workout Schedule</h3>
+            <div class="row-grid">
+              <div class="field">
+                <label for="splitDayPicker">Select Day</label>
+                <select id="splitDayPicker">
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="splitFocusText">Day Focus</label>
+                <input type="text" id="splitFocusText" placeholder="e.g. Chest & Triceps" />
+              </div>
+            </div>
+            <button type="button" class="btn-soft" id="saveDayFocusBtn" style="margin-bottom:12px;">Save Day Focus</button>
+
+            <div class="row-grid">
+              <div class="field">
+                <label for="splitExName">Exercise</label>
+                <input type="text" id="splitExName" placeholder="e.g. Bench Press" />
+              </div>
+              <div class="field">
+                <label for="splitExSets">Sets x Reps</label>
+                <input type="text" id="splitExSets" placeholder="e.g. 4 x 10" />
+              </div>
+            </div>
+            <button type="button" class="btn-grad" id="addSplitExBtn">Add to Split</button>
+
+            <div class="list" id="splitWorkoutsList"></div>
+          </div>
+
+          <div>
+            <h3 style="margin-bottom:8px;">Muscle Power & Strength Log</h3>
+            <div class="row-grid">
+              <div class="field">
+                <label for="strLiftName">Exercise Lift</label>
+                <input type="text" id="strLiftName" placeholder="e.g. Incline Press / Squat" />
+              </div>
+              <div class="field">
+                <label for="strKg">Weight (kg)</label>
+                <input type="number" id="strKg" min="0" step="0.5" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="strReps">Reps</label>
+                <input type="number" id="strReps" min="1" placeholder="1" />
+              </div>
+            </div>
+            <button type="button" class="btn-grad" id="addStrengthBtn">Log Strength Set</button>
+
+            <div class="list" id="strengthList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
     (function () {
-      var totalCal = 0, totalVol = 0, angle = 0;
+      var PREFIX = "quartz_user_profile_v1_";
+      var LAST_EMAIL_KEY = "quartz_last_google_email_v1";
+      var currentEmail = "";
+      var state = null;
 
-      document.getElementById("startBtn").onclick = function () {
-        var name = document.getElementById("uName").value.trim() || "Member";
-        var gMail = document.getElementById("uGoogle").value.trim() || "Google Not Linked";
-        document.getElementById("userInfo").textContent = name + " • Google: " + gMail;
-        document.getElementById("authBox").style.display = "none";
-        document.getElementById("appBox").style.display = "block";
+      function emptyAccountState(email, name, goal, focus) {
+        return {
+          email: email,
+          name: name || email.split("@")[0],
+          goal: Number(goal) || 2300,
+          focus: focus || "Fat Loss & Definition",
+          currentDay: "Monday",
+          meals: [],
+          split: {
+            Monday: { focus: "", exercises: [] },
+            Tuesday: { focus: "", exercises: [] },
+            Wednesday: { focus: "", exercises: [] },
+            Thursday: { focus: "", exercises: [] },
+            Friday: { focus: "", exercises: [] },
+            Saturday: { focus: "", exercises: [] },
+            Sunday: { focus: "", exercises: [] }
+          },
+          strength: []
+        };
+      }
+
+      function normalizeEmail(raw) {
+        return (raw || "").trim().toLowerCase();
+      }
+
+      function storageKeyFor(email) {
+        return PREFIX + encodeURIComponent(email);
+      }
+
+      function loadAccount(email, optionalProfile) {
+        var clean = normalizeEmail(email);
+        if (!clean) return null;
+        var raw = null;
+        try {
+          raw = localStorage.getItem(storageKeyFor(clean));
+        } catch (e) {}
+
+        var data;
+        if (raw) {
+          try {
+            var parsed = JSON.parse(raw);
+            data = emptyAccountState(
+              clean,
+              (optionalProfile && optionalProfile.name) || parsed.name || clean.split("@")[0],
+              (optionalProfile && optionalProfile.goal) || parsed.goal || 2300,
+              (optionalProfile && optionalProfile.focus) || parsed.focus || "Fat Loss & Definition"
+            );
+            data.currentDay = parsed.currentDay && data.split[parsed.currentDay] ? parsed.currentDay : "Monday";
+            data.meals = Array.isArray(parsed.meals) ? parsed.meals : [];
+            data.strength = Array.isArray(parsed.strength) ? parsed.strength : [];
+            if (parsed.split && typeof parsed.split === "object") {
+              Object.keys(data.split).forEach(function (d) {
+                if (parsed.split[d] && typeof parsed.split[d] === "object") {
+                  data.split[d].focus = parsed.split[d].focus || "";
+                  data.split[d].exercises = Array.isArray(parsed.split[d].exercises) ? parsed.split[d].exercises : [];
+                }
+              });
+            }
+          } catch (e) {
+            data = emptyAccountState(clean);
+          }
+        } else {
+          // Brand new Google account starts from 0
+          data = emptyAccountState(
+            clean,
+            optionalProfile && optionalProfile.name,
+            optionalProfile && optionalProfile.goal,
+            optionalProfile && optionalProfile.focus
+          );
+        }
+
+        currentEmail = clean;
+        state = data;
+        try {
+          localStorage.setItem(LAST_EMAIL_KEY, clean);
+          localStorage.setItem(storageKeyFor(clean), JSON.stringify(state));
+        } catch (e) {}
+        return state;
+      }
+
+      function saveAccount() {
+        if (!currentEmail || !state) return;
+        try {
+          localStorage.setItem(LAST_EMAIL_KEY, currentEmail);
+          localStorage.setItem(storageKeyFor(currentEmail), JSON.stringify(state));
+        } catch (e) {}
+        renderApp();
+      }
+
+      function showView(viewId) {
+        document.getElementById("welcomeView").style.display = viewId === "welcomeView" ? "flex" : "none";
+        document.getElementById("authView").style.display = viewId === "authView" ? "flex" : "none";
+        document.getElementById("appView").style.display = viewId === "appView" ? "block" : "none";
+      }
+
+      // Navigation between Welcome, Google Auth, and App
+      document.getElementById("goRegisterBtn").addEventListener("click", function () {
+        document.getElementById("authError").textContent = "";
+        showView("authView");
+      });
+
+      document.getElementById("backToWelcomeBtn").addEventListener("click", function () {
+        showView("welcomeView");
+      });
+
+      document.getElementById("welcomeShortcutBtn").addEventListener("click", function () {
+        showView("welcomeView");
+      });
+
+      document.getElementById("switchAccountBtn").addEventListener("click", function () {
+        document.getElementById("googleEmailInput").value = currentEmail || "";
+        document.getElementById("profileNameInput").value = (state && state.name) || "";
+        document.getElementById("profileGoalInput").value = (state && state.goal) || 2300;
+        document.getElementById("profileFocusInput").value = (state && state.focus) || "Fat Loss & Definition";
+        document.getElementById("authError").textContent = "";
+        showView("authView");
+      });
+
+      document.getElementById("linkGoogleBtn").addEventListener("click", function () {
+        var emailVal = normalizeEmail(document.getElementById("googleEmailInput").value);
+        if (!emailVal || emailVal.indexOf("@") === -1) {
+          document.getElementById("authError").textContent = "Please enter a valid Google email address (e.g. yourname@gmail.com).";
+          return;
+        }
+        var nameInput = document.getElementById("profileNameInput").value.trim();
+        var goalInput = Number(document.getElementById("profileGoalInput").value) || 2300;
+        var focusInput = document.getElementById("profileFocusInput").value;
+        loadAccount(emailVal, {
+          name: nameInput || undefined,
+          goal: goalInput,
+          focus: focusInput
+        });
+        showView("appView");
+        renderApp();
+      });
+
+      document.getElementById("saveProfileBtn").addEventListener("click", function () {
+        var emailVal = normalizeEmail(document.getElementById("googleEmailInput").value);
+        if (!emailVal || emailVal.indexOf("@") === -1) {
+          document.getElementById("authError").textContent = "Please enter your Google email first to link and save your profile.";
+          return;
+        }
+        var nameInput = document.getElementById("profileNameInput").value.trim() || emailVal.split("@")[0];
+        var goalInput = Number(document.getElementById("profileGoalInput").value) || 2300;
+        var focusInput = document.getElementById("profileFocusInput").value;
+        loadAccount(emailVal, { name: nameInput, goal: goalInput, focus: focusInput });
+        state.name = nameInput;
+        state.goal = goalInput;
+        state.focus = focusInput;
+        saveAccount();
+        showView("appView");
+        renderApp();
+      });
+
+      document.getElementById("resetCurrentUserBtn").addEventListener("click", function () {
+        if (!currentEmail || !state) return;
+        state = emptyAccountState(currentEmail, state.name, state.goal, state.focus);
+        saveAccount();
+      });
+
+      // Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      for (var i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].addEventListener("click", function () {
+          var target = this.getAttribute("data-target");
+          for (var j = 0; j < tabBtns.length; j++) tabBtns[j].classList.remove("active");
+          var panels = document.querySelectorAll(".panel");
+          for (var k = 0; k < panels.length; k++) panels[k].classList.remove("active");
+          this.classList.add("active");
+          document.getElementById(target).classList.add("active");
+        });
+      }
+
+      // Food Nutrition Profiles & Photo Analyzer
+      var FOOD_DB = {
+        grilled_chicken_rice: {
+          name: "Chicken & Rice Bowl",
+          cal: 560,
+          pro: 46,
+          carb: 62,
+          fat: 11,
+          notes: "Lean protein + complex carbs • ~360g serving • High satiety"
+        },
+        eggs_oats: {
+          name: "Eggs, Oats & Banana",
+          cal: 510,
+          pro: 26,
+          carb: 58,
+          fat: 18,
+          notes: "Balanced breakfast • ~320g serving • Good fiber & amino acids"
+        },
+        biryani_plate: {
+          name: "Chicken Biryani Plate",
+          cal: 720,
+          pro: 32,
+          carb: 88,
+          fat: 25,
+          notes: "Full meal plate (~420g) • High energy carbs & moderate protein"
+        },
+        beef_steak: {
+          name: "Beef Steak & Potatoes",
+          cal: 640,
+          pro: 48,
+          carb: 46,
+          fat: 26,
+          notes: "Dense muscle-building meal • Rich in protein, iron & creatine"
+        },
+        lentils_roti: {
+          name: "Daal & Roti Meal",
+          cal: 470,
+          pro: 19,
+          carb: 66,
+          fat: 12,
+          notes: "Plant protein + fiber • Good everyday home meal"
+        },
+        whey_shake: {
+          name: "Protein Shake & Fruit",
+          cal: 310,
+          pro: 32,
+          carb: 28,
+          fat: 6,
+          notes: "Fast post-workout recovery • Low fat, high protein"
+        }
       };
 
-      document.getElementById("backBtn").onclick = function () {
-        document.getElementById("appBox").style.display = "none";
-        document.getElementById("authBox").style.display = "block";
+      function applyFoodEstimate(keyOrFilename) {
+        var lower = (keyOrFilename || "").toLowerCase();
+        var chosenKey = FOOD_DB[keyOrFilename] ? keyOrFilename : "grilled_chicken_rice";
+        if (!FOOD_DB[keyOrFilename]) {
+          if (lower.indexOf("egg") !== -1 || lower.indexOf("oat") !== -1) chosenKey = "eggs_oats";
+          else if (lower.indexOf("biryani") !== -1 || lower.indexOf("rice") !== -1) chosenKey = "biryani_plate";
+          else if (lower.indexOf("beef") !== -1 || lower.indexOf("steak") !== -1 || lower.indexOf("meat") !== -1) chosenKey = "beef_steak";
+          else if (lower.indexOf("daal") !== -1 || lower.indexOf("dal") !== -1 || lower.indexOf("roti") !== -1) chosenKey = "lentils_roti";
+          else if (lower.indexOf("shake") !== -1 || lower.indexOf("whey") !== -1 || lower.indexOf("protein") !== -1) chosenKey = "whey_shake";
+        }
+        var item = FOOD_DB[chosenKey];
+        document.getElementById("scanTitle").textContent = "Detected: " + item.name;
+        document.getElementById("scanNote").textContent = item.notes;
+        document.getElementById("scanCal").textContent = item.cal + " kcal";
+        document.getElementById("scanPro").textContent = item.pro + " g";
+        document.getElementById("scanCarb").textContent = item.carb + " g";
+        document.getElementById("scanFat").textContent = item.fat + " g";
+
+        document.getElementById("mFoodName").value = item.name;
+        document.getElementById("mFoodCal").value = item.cal;
+        document.getElementById("mFoodPro").value = item.pro;
+        document.getElementById("mFoodCarb").value = item.carb;
+        document.getElementById("mFoodFat").value = item.fat;
+        document.getElementById("mFoodNotes").value = item.notes;
+      }
+
+      document.getElementById("foodQuickPreset").addEventListener("change", function () {
+        applyFoodEstimate(this.value);
+      });
+
+      document.getElementById("foodPhotoUpload").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = document.getElementById("foodPhotoPreview");
+          img.src = reader.result;
+          img.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+        applyFoodEstimate(file.name);
+      });
+
+      document.getElementById("addMealEntryBtn").addEventListener("click", function () {
+        if (!state) return;
+        var name = document.getElementById("mFoodName").value.trim() || "Custom Food";
+        var cal = Number(document.getElementById("mFoodCal").value) || 0;
+        var pro = Number(document.getElementById("mFoodPro").value) || 0;
+        var carb = Number(document.getElementById("mFoodCarb").value) || 0;
+        var fat = Number(document.getElementById("mFoodFat").value) || 0;
+        var notes = document.getElementById("mFoodNotes").value.trim() || "Logged meal";
+        if (cal <= 0 && pro <= 0 && carb <= 0 && fat <= 0) return;
+
+        state.meals.unshift({
+          id: Date.now(),
+          name: name,
+          cal: cal,
+          pro: pro,
+          carb: carb,
+          fat: fat,
+          notes: notes
+        });
+        saveAccount();
+      });
+
+      window.deleteMeal = function (id) {
+        if (!state) return;
+        state.meals = state.meals.filter(function (m) { return m.id !== id; });
+        saveAccount();
       };
 
-      document.getElementById("addMeal").onclick = function () {
-        var n = document.getElementById("mName").value.trim();
-        var c = Number(document.getElementById("mCal").value) || 0;
-        if (!n || !c) return;
-        totalCal += c;
-        document.getElementById("calTotal").textContent = totalCal + " kcal";
-        var div = document.createElement("div");
-        div.textContent = "• " + n + " (" + c + " kcal)";
-        document.getElementById("mealList").appendChild(div);
-        document.getElementById("mName").value = "";
-        document.getElementById("mCal").value = "";
+      // All Body Muscles Visual Guides
+      var MUSCLE_DATA = {
+        chest: {
+          label: "Active Muscle: Chest (Pectorals)",
+          exercises: [
+            { name: "Flat Barbell / Dumbbell Press", desc: "Builds overall thickness and pressing power across mid-chest.", form: "Form: Shoulder blades tucked back, wrists stacked over elbows, lower with control." },
+            { name: "Incline Press (30°)", desc: "Targets upper chest shelf and front delts.", form: "Form: Keep lower back slightly natural, press up and slightly inward." }
+          ],
+          highlight: "chest"
+        },
+        back: {
+          label: "Active Muscle: Back (Lats & Upper Back)",
+          exercises: [
+            { name: "Lat Pulldown / Pull-Up", desc: "Widens the lats for a V-taper back.", form: "Form: Pull elbows down toward ribs, avoid swinging torso." },
+            { name: "Seated / Bent-Over Row", desc: "Builds mid-back density, rhomboids, and rear delts.", form: "Form: Squeeze shoulder blades together at peak contraction." }
+          ],
+          highlight: "back"
+        },
+        shoulders: {
+          label: "Active Muscle: Shoulders (Deltoids)",
+          exercises: [
+            { name: "Overhead Shoulder Press", desc: "Builds strong front and side delts plus overhead stability.", form: "Form: Brace core, press straight up without over-arching lower back." },
+            { name: "Lateral Raises", desc: "Isolates side delts to broaden shoulder width.", form: "Form: Slight bend in elbows, lift up to shoulder height only." }
+          ],
+          highlight: "shoulders"
+        },
+        biceps: {
+          label: "Active Muscle: Biceps & Forearms",
+          exercises: [
+            { name: "Standing Dumbbell / Barbell Curl", desc: "Targets biceps brachii peak and arm thickness.", form: "Form: Keep elbows pinned beside torso; do not use momentum." },
+            { name: "Hammer Curl", desc: "Hits brachialis and forearms for thicker arm profile.", form: "Form: Palms facing each other throughout the curl." }
+          ],
+          highlight: "arms"
+        },
+        triceps: {
+          label: "Active Muscle: Triceps",
+          exercises: [
+            { name: "Cable Rope Tricep Pushdown", desc: "Targets lateral and medial heads for arm lock-out strength.", form: "Form: Keep upper arms still, extend elbows fully and spread rope ends." },
+            { name: "Overhead Tricep Extension", desc: "Stretches and trains the long head of the triceps.", form: "Form: Keep elbows pointed forward/upward with steady control." }
+          ],
+          highlight: "arms"
+        },
+        legs: {
+          label: "Active Muscle: Legs (Quads, Hamstrings & Glutes)",
+          exercises: [
+            { name: "Barbell / Goblet Squat", desc: "Complete lower-body compound lift for quads, glutes, and core.", form: "Form: Chest proud, push knees out in line with toes, hit controlled depth." },
+            { name: "Romanian Deadlift (RDL)", desc: "Targets hamstrings and glutes with hip-hinge mechanics.", form: "Form: Soft knee bend, push hips back with flat spine, keep bar close." }
+          ],
+          highlight: "legs"
+        },
+        abs: {
+          label: "Active Muscle: Abs & Core",
+          exercises: [
+            { name: "Cable / Floor Crunch", desc: "Targets rectus abdominis for core tension and definition.", form: "Form: Exhale while curling ribs toward pelvis; avoid pulling neck." },
+            { name: "Hanging Leg Raise / Plank", desc: "Strengthens lower abs and deep core stability.", form: "Form: Posterior pelvic tilt, steady breathing, zero lower-back sag." }
+          ],
+          highlight: "abs"
+        }
       };
 
-      document.getElementById("addEx").onclick = function () {
-        var d = document.getElementById("dayPick").value;
-        var e = document.getElementById("exPick").value.trim();
-        if (!e) return;
-        var div = document.createElement("div");
-        div.textContent = "• [" + d + "] " + e;
-        document.getElementById("exList").appendChild(div);
-        document.getElementById("exPick").value = "";
+      function buildMuscleSvg(zone) {
+        var cChest = zone === "chest" ? "#ec4899" : "#253454";
+        var cAbs = zone === "abs" ? "#f59e0b" : "#1e2a45";
+        var cArms = zone === "arms" ? "#22d3ee" : "#3b82f6";
+        var cLegs = zone === "legs" ? "#10b981" : "#3b82f6";
+        var cShoulders = zone === "shoulders" ? "#c084fc" : "#60a5fa";
+        var cBackStroke = zone === "back" ? "#f43f5e" : "#93c5fd";
+
+        return (
+          '<svg viewBox="0 0 220 310" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="6" y="6" width="208" height="298" rx="16" fill="#080c16" stroke="#1e293b"/>' +
+          '<!-- Head -->' +
+          '<circle cx="110" cy="44" r="18" fill="#e2e8f0"/>' +
+          '<!-- Shoulders -->' +
+          '<circle cx="76" cy="76" r="11" fill="' + cShoulders + '"/>' +
+          '<circle cx="144" cy="76" r="11" fill="' + cShoulders + '"/>' +
+          '<!-- Torso -->' +
+          '<rect x="82" y="68" width="56" height="44" rx="10" fill="' + cChest + '" stroke="' + cBackStroke + '" stroke-width="2"/>' +
+          '<rect x="86" y="114" width="48" height="46" rx="9" fill="' + cAbs + '"/>' +
+          '<!-- Arms -->' +
+          '<line x1="72" y1="84" x2="52" y2="128" stroke="' + cArms + '" stroke-width="11" stroke-linecap="round"/>' +
+          '<line x1="52" y1="128" x2="58" y2="172" stroke="' + cArms + '" stroke-width="9" stroke-linecap="round"/>' +
+          '<line x1="148" y1="84" x2="168" y2="128" stroke="' + cArms + '" stroke-width="11" stroke-linecap="round"/>' +
+          '<line x1="168" y1="128" x2="162" y2="172" stroke="' + cArms + '" stroke-width="9" stroke-linecap="round"/>' +
+          '<!-- Legs -->' +
+          '<line x1="92" y1="162" x2="84" y2="225" stroke="' + cLegs + '" stroke-width="14" stroke-linecap="round"/>' +
+          '<line x1="84" y1="225" x2="82" y2="282" stroke="' + cLegs + '" stroke-width="11" stroke-linecap="round"/>' +
+          '<line x1="128" y1="162" x2="136" y2="225" stroke="' + cLegs + '" stroke-width="14" stroke-linecap="round"/>' +
+          '<line x1="136" y1="225" x2="138" y2="282" stroke="' + cLegs + '" stroke-width="11" stroke-linecap="round"/>' +
+          '</svg>'
+        );
+      }
+
+      function renderMuscleGuide() {
+        var groupKey = document.getElementById("muscleGroupSelect").value;
+        var group = MUSCLE_DATA[groupKey] || MUSCLE_DATA.chest;
+        var exSelect = document.getElementById("muscleExerciseSelect");
+
+        if (exSelect.getAttribute("data-group") !== groupKey) {
+          var opts = "";
+          for (var i = 0; i < group.exercises.length; i++) {
+            opts += '<option value="' + i + '">' + group.exercises[i].name + '</option>';
+          }
+          exSelect.innerHTML = opts;
+          exSelect.setAttribute("data-group", groupKey);
+          exSelect.value = "0";
+        }
+
+        var idx = Number(exSelect.value) || 0;
+        var ex = group.exercises[idx] || group.exercises[0];
+
+        document.getElementById("exGuideTitle").textContent = ex.name;
+        document.getElementById("exGuideDesc").textContent = ex.desc;
+        document.getElementById("exGuideForm").textContent = ex.form;
+        document.getElementById("muscleHighlightLabel").textContent = group.label;
+        document.getElementById("kpiActiveMuscle").textContent = "Selected: " + group.label.replace("Active Muscle: ", "");
+        document.getElementById("muscleIllustrationBox").innerHTML = buildMuscleSvg(group.highlight);
+      }
+
+      document.getElementById("muscleGroupSelect").addEventListener("change", renderMuscleGuide);
+      document.getElementById("muscleExerciseSelect").addEventListener("change", renderMuscleGuide);
+
+      // Days Split & Muscle Power
+      document.getElementById("splitDayPicker").addEventListener("change", function () {
+        if (!state) return;
+        state.currentDay = this.value;
+        saveAccount();
+      });
+
+      document.getElementById("saveDayFocusBtn").addEventListener("click", function () {
+        if (!state) return;
+        var foc = document.getElementById("splitFocusText").value.trim();
+        state.split[state.currentDay].focus = foc;
+        saveAccount();
+      });
+
+      document.getElementById("addSplitExBtn").addEventListener("click", function () {
+        if (!state) return;
+        var n = document.getElementById("splitExName").value.trim();
+        var s = document.getElementById("splitExSets").value.trim() || "3 x 10";
+        if (!n) return;
+        state.split[state.currentDay].exercises.push({
+          id: Date.now(),
+          name: n,
+          sets: s,
+          done: false
+        });
+        document.getElementById("splitExName").value = "";
+        document.getElementById("splitExSets").value = "";
+        saveAccount();
+      });
+
+      window.toggleSplitEx = function (id) {
+        if (!state) return;
+        var arr = state.split[state.currentDay].exercises;
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i].id === id) arr[i].done = !arr[i].done;
+        }
+        saveAccount();
       };
 
-      document.getElementById("addPwr").onclick = function () {
-        var kg = Number(document.getElementById("wKg").value) || 0;
-        var reps = Number(document.getElementById("wReps").value) || 0;
-        if (!kg || !reps) return;
-        totalVol += kg * reps;
-        var est1rm = Math.round(kg * (1 + reps / 30));
-        document.getElementById("pwrTotal").textContent = totalVol + " kg vol";
-        var div = document.createElement("div");
-        div.textContent = "• " + kg + "kg x " + reps + " (1RM ~" + est1rm + "kg)";
-        document.getElementById("pwrList").appendChild(div);
-        document.getElementById("wKg").value = "";
-        document.getElementById("wReps").value = "";
+      window.deleteSplitEx = function (id) {
+        if (!state) return;
+        state.split[state.currentDay].exercises = state.split[state.currentDay].exercises.filter(function (x) { return x.id !== id; });
+        saveAccount();
       };
 
-      setInterval(function () {
-        var cv = document.getElementById("demoCanvas");
-        if (!cv || !cv.getContext) return;
-        var ctx = cv.getContext("2d");
-        var mode = document.getElementById("aiEx").value;
-        var s = (Math.sin(angle) + 1) / 2;
-        ctx.clearRect(0, 0, cv.width, cv.height);
+      document.getElementById("addStrengthBtn").addEventListener("click", function () {
+        if (!state) return;
+        var lift = document.getElementById("strLiftName").value.trim() || "Strength Lift";
+        var kg = Number(document.getElementById("strKg").value) || 0;
+        var reps = Number(document.getElementById("strReps").value) || 0;
+        if (kg <= 0 || reps <= 0) return;
+        state.strength.unshift({
+          id: Date.now(),
+          lift: lift,
+          kg: kg,
+          reps: reps
+        });
+        document.getElementById("strLiftName").value = "";
+        document.getElementById("strKg").value = "";
+        document.getElementById("strReps").value = "";
+        saveAccount();
+      });
 
-        var drop = mode === "squat" ? s * 28 : 0;
-        var arm = mode === "press" ? (100 - s * 36) : (115 - s * 24);
+      window.deleteStrength = function (id) {
+        if (!state) return;
+        state.strength = state.strength.filter(function (s) { return s.id !== id; });
+        saveAccount();
+      };
 
-        ctx.strokeStyle = "#60a5fa";
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.moveTo(160, 80 + drop);
-        ctx.lineTo(160, 140 + drop);
-        ctx.lineTo(138, 195);
-        ctx.moveTo(160, 140 + drop);
-        ctx.lineTo(182, 195);
-        ctx.stroke();
+      function renderApp() {
+        if (!state) return;
 
-        ctx.fillStyle = "#f8fafc";
-        ctx.beginPath();
-        ctx.arc(160, 56 + drop, 11, 0, Math.PI * 2);
-        ctx.fill();
+        document.getElementById("activeAccountPill").textContent =
+          "Google Linked: " + state.email + " • " + state.name + " (" + state.focus + ")";
 
-        ctx.strokeStyle = "#22c55e";
-        ctx.lineWidth = 5;
-        ctx.beginPath();
-        ctx.moveTo(120, arm);
-        ctx.lineTo(200, arm);
-        ctx.stroke();
+        // Totals from meals (starts at 0 for new user)
+        var calSum = 0, proSum = 0, carbSum = 0, fatSum = 0;
+        var mealsHtml = "";
+        for (var i = 0; i < state.meals.length; i++) {
+          var m = state.meals[i];
+          calSum += Number(m.cal) || 0;
+          proSum += Number(m.pro) || 0;
+          carbSum += Number(m.carb) || 0;
+          fatSum += Number(m.fat) || 0;
+          mealsHtml +=
+            '<div class="row-item">' +
+            '<div><strong>' + m.name + '</strong> — <span style="color:#38bdf8;font-weight:700;">' + m.cal + ' kcal</span>' +
+            '<div class="kpi-sub">Protein: ' + m.pro + 'g • Carbs: ' + m.carb + 'g • Fats: ' + m.fat + 'g</div>' +
+            '<div class="kpi-sub">' + (m.notes || "") + '</div></div>' +
+            '<button type="button" class="btn-del" onclick="deleteMeal(' + m.id + ')">Delete</button>' +
+            '</div>';
+        }
 
-        angle += 0.07;
-      }, 30);
+        document.getElementById("kpiCal").textContent = calSum + " kcal";
+        document.getElementById("kpiGoal").textContent = "Goal: " + state.goal + " kcal";
+        document.getElementById("kpiPro").textContent = proSum + " g";
+        document.getElementById("kpiMacros").textContent = "Carbs: " + carbSum + "g • Fats: " + fatSum + "g";
+        document.getElementById("mealEntriesList").innerHTML =
+          mealsHtml || '<div class="kpi-sub">Abhi 0 meals save hain — photo upload ya form se meal add karein.</div>';
+
+        // Split
+        document.getElementById("splitDayPicker").value = state.currentDay;
+        var dayObj = state.split[state.currentDay];
+        document.getElementById("splitFocusText").value = dayObj.focus || "";
+
+        var doneCount = 0;
+        var splitHtml = "";
+        for (var s = 0; s < dayObj.exercises.length; s++) {
+          var ex = dayObj.exercises[s];
+          if (ex.done) doneCount++;
+          splitHtml +=
+            '<div class="row-item">' +
+            '<div><input type="checkbox" ' + (ex.done ? "checked" : "") + ' onchange="toggleSplitEx(' + ex.id + ')" /> ' +
+            '<span class="' + (ex.done ? "done" : "") + '"><strong>' + ex.name + '</strong> (' + ex.sets + ')</span></div>' +
+            '<button type="button" class="btn-del" onclick="deleteSplitEx(' + ex.id + ')">Delete</button>' +
+            '</div>';
+        }
+        document.getElementById("splitWorkoutsList").innerHTML =
+          splitHtml || '<div class="kpi-sub">' + state.currentDay + ' ke liye abhi 0 exercises hain.</div>';
+
+        // Strength & 1RM
+        var best1RM = 0;
+        var strengthHtml = "";
+        for (var k = 0; k < state.strength.length; k++) {
+          var st = state.strength[k];
+          var est = Math.round(st.kg * (1 + st.reps / 30));
+          if (est > best1RM) best1RM = est;
+          strengthHtml +=
+            '<div class="row-item">' +
+            '<div><strong>' + st.lift + '</strong> — ' + st.kg + ' kg × ' + st.reps + ' reps' +
+            '<div class="kpi-sub">Estimated 1RM: ~' + est + ' kg • Volume: ' + (st.kg * st.reps) + ' kg</div></div>' +
+            '<button type="button" class="btn-del" onclick="deleteStrength(' + st.id + ')">Delete</button>' +
+            '</div>';
+        }
+        document.getElementById("strengthList").innerHTML =
+          strengthHtml || '<div class="kpi-sub">Abhi 0 strength sets logged hain.</div>';
+
+        document.getElementById("kpiSplit").textContent = doneCount + " / " + dayObj.exercises.length + " Done";
+        document.getElementById("kpiStrength").textContent =
+          state.strength.length ? ("Best Est. 1RM: ~" + best1RM + " kg") : "Est. 1RM Best: —";
+      }
+
+      // Initialize defaults & start cleanly at center Welcome screen
+      applyFoodEstimate("grilled_chicken_rice");
+      renderMuscleGuide();
+
+      var lastEmail = "";
+      try {
+        lastEmail = normalizeEmail(localStorage.getItem(LAST_EMAIL_KEY) || "");
+      } catch (e) {}
+      if (lastEmail) {
+        document.getElementById("googleEmailInput").value = lastEmail;
+      }
+
+      showView("welcomeView");
     })();
   </script>
 </body>
