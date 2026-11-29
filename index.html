@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quartz — AI Fitness, Muscle Visuals & Nutrition Studio</title>
+  <title>Quartz — AI Food Scanner, AI Coach & All-Muscle Studio</title>
   <style>
     :root {
       --bg: #07090f;
@@ -160,8 +160,8 @@
       color: #ffffff;
       border: none;
       border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 0.96rem;
+      padding: 11px 16px;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease;
@@ -170,6 +170,24 @@
     .btn-grad:hover {
       opacity: 0.95;
       transform: translateY(-1px);
+    }
+
+    .btn-tour {
+      width: 100%;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      color: #041311;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .btn-tour.active-tour {
+      background: linear-gradient(90deg, #f59e0b, #f43f5e);
+      color: #ffffff;
     }
 
     .btn-google {
@@ -387,17 +405,91 @@
       margin-bottom: 12px;
     }
 
-    .muscle-card {
-      background: linear-gradient(160deg, #12192b, #0b0f1b);
+    /* Scanner Viewport */
+    .scanner-stage {
+      position: relative;
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    #cameraVideo, #foodPhotoPreview {
+      width: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .scanner-placeholder {
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .scan-laser {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent);
+      box-shadow: 0 0 16px #22d3ee;
+      animation: scanSweep 1.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .scan-laser.active {
+      display: block;
+    }
+
+    @keyframes scanSweep {
+      0% { top: 6%; }
+      50% { top: 92%; }
+      100% { top: 6%; }
+    }
+
+    .scan-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #080c15;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .scan-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #22d3ee, #a855f7, #ec4899);
+      transition: width 0.15s ease;
+    }
+
+    /* AI Generated Man Canvas */
+    .coach-stage {
+      background: linear-gradient(160deg, #101729, #090d17);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
       text-align: center;
     }
 
-    .muscle-svg-wrap {
-      max-width: 300px;
+    canvas#aiManCanvas {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: 290px;
       margin: 0 auto;
+      background: #070b13;
+      border-radius: 14px;
+      border: 1px solid #1e293b;
     }
 
     .tag-pill {
@@ -412,6 +504,18 @@
       color: #e9d5ff;
     }
 
+    .tour-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
     .info-box {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -420,19 +524,20 @@
       margin-top: 10px;
     }
 
-    .food-img-preview {
-      display: none;
-      width: 100%;
-      max-height: 190px;
-      object-fit: cover;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      margin-bottom: 10px;
+    .step-list {
+      margin-top: 8px;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.88rem;
+    }
+
+    .step-list li {
+      margin-bottom: 5px;
     }
 
     .detail-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -488,11 +593,10 @@
         <div class="glow-badge">Quartz Fitness Studio</div>
         <h1 class="welcome-title">Welcome to Quartz</h1>
         <p class="welcome-sub">
-          All body muscles exercise visuals, food photo calorie & protein breakdown,
-          days split workouts, aur muscle strength tracking — sab ek hi jagah,
-          apne Google account ke saath automatically saved.
+          Live food scanner with calorie & protein breakdown, AI generated male fitness coach
+          demonstrating all body muscles & all exercises step-by-step, aur Google account auto-save.
         </p>
-        <button type="button" class="btn-grad" id="goRegisterBtn" style="max-width:260px;">
+        <button type="button" class="btn-grad" id="goRegisterBtn" style="max-width:270px;">
           Continue to Google Link & Setup
         </button>
       </div>
@@ -574,12 +678,12 @@
         <div class="kpi kpi-2">
           <div class="kpi-label">Total Protein</div>
           <div class="kpi-val" id="kpiPro">0 g</div>
-          <div class="kpi-sub" id="kpiMacros">Carbs: 0g • Fats: 0g • Fiber: 0g</div>
+          <div class="kpi-sub" id="kpiMacros">Carbs: 0g • Fats: 0g</div>
         </div>
         <div class="kpi kpi-3">
-          <div class="kpi-label">All Body Muscles</div>
-          <div class="kpi-val" id="kpiMuscleCount">6 Groups</div>
-          <div class="kpi-sub" id="kpiActiveMuscle">Selected: Chest</div>
+          <div class="kpi-label">AI Coach & Muscle</div>
+          <div class="kpi-val" id="kpiCoachState">AI Man Ready</div>
+          <div class="kpi-sub" id="kpiActiveMuscle">Muscle: Chest</div>
         </div>
         <div class="kpi kpi-4">
           <div class="kpi-label">Split & Strength</div>
@@ -590,54 +694,141 @@
 
       <!-- MAIN TABS -->
       <div class="nav-tabs">
-        <button type="button" class="tab-btn active" data-target="foodTab">Food Photo & Calories</button>
-        <button type="button" class="tab-btn" data-target="muscleTab">All Body Muscles Exercise</button>
+        <button type="button" class="tab-btn active" data-target="coachTab">AI Man & All Exercises</button>
+        <button type="button" class="tab-btn" data-target="scanTab">Food Scanner & Calories</button>
         <button type="button" class="tab-btn" data-target="splitTab">Days Split & Power</button>
       </div>
 
-      <!-- TAB 1: FOOD PHOTO CALORIES, PROTEIN & COMPLETE DETAILS -->
-      <div class="panel active" id="foodTab">
+      <!-- TAB 1: AI GENERATED MAN DEMONSTRATING ALL EXERCISES -->
+      <div class="panel active" id="coachTab">
         <div class="two-col">
           <div>
-            <h3 style="margin-bottom:8px;">Upload Food Photo — Full Nutrition Breakdown</h3>
+            <h3 style="margin-bottom:8px;">AI Generated Man — How to Do Every Exercise</h3>
             <p class="kpi-sub" style="margin-bottom:12px;">
-              Apne food ki pic upload karein — system photo analyze/estimate kar ke calories,
-              protein, carbs, fats aur complete meal details dikhayega, aur aap edit bhi kar sakte hain.
+              <strong>Watch All Exercises</strong> dabayein to AI male coach ek-ek kar ke saare body muscles ki exercises
+              karke dikhayega, ya neeche se apni marzi ki exercise select karein.
             </p>
 
+            <button type="button" class="btn-tour" id="allExercisesTourBtn">
+              Watch All Exercises (Auto-Demo All Muscles)
+            </button>
+
+            <div class="row-grid">
+              <div class="field">
+                <label for="muscleGroupSelect">Body Muscle Group</label>
+                <select id="muscleGroupSelect">
+                  <option value="chest">Chest (Pectorals)</option>
+                  <option value="back">Back (Lats & Traps)</option>
+                  <option value="shoulders">Shoulders (Deltoids)</option>
+                  <option value="biceps">Biceps (Arms Front)</option>
+                  <option value="triceps">Triceps (Arms Back)</option>
+                  <option value="legs">Legs (Quads & Glutes)</option>
+                  <option value="abs">Abs & Core</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="muscleExerciseSelect">Exercise</label>
+                <select id="muscleExerciseSelect"></select>
+              </div>
+            </div>
+
+            <div class="row-grid">
+              <div class="field">
+                <label for="aiTempoSelect">AI Coach Speed</label>
+                <select id="aiTempoSelect">
+                  <option value="0.045">Slow Form Focus</option>
+                  <option value="0.08" selected>Standard Tempo</option>
+                  <option value="0.125">Fast Demo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Animation Controls</label>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn-grad" id="aiToggleBtn">Pause</button>
+                  <button type="button" class="btn-soft" id="aiResetRepBtn">0 Reps</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong style="color:#c084fc;font-size:1rem;" id="aiExTitle">Exercise Explanation</strong>
+                <span style="color:#38bdf8;font-weight:800;" id="aiRepCounter">0 Reps</span>
+              </div>
+              <div class="kpi-sub" id="aiExSummary" style="margin-top:6px;"></div>
+              <ol class="step-list" id="aiExSteps"></ol>
+            </div>
+          </div>
+
+          <div class="coach-stage">
+            <canvas id="aiManCanvas" width="340" height="290"></canvas>
+            <div class="tag-pill" id="aiMuscleBadge">Highlighting: Chest</div>
+            <div class="tour-banner" id="tourStatusBanner">All-Exercises Tour: 1 / 12</div>
+            <div class="kpi-sub" id="aiLivePhaseText" style="margin-top:8px;">AI Coach explaining movement...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: FOOD SCANNER & CALORIES -->
+      <div class="panel" id="scanTab">
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:8px;">Food Scanner — Scan Meal for Calories & Protein</h3>
+            <p class="kpi-sub" style="margin-bottom:12px;">
+              Camera se scan karein ya food ki photo upload karein — scanner meal scan kar ke
+              calories, protein, carbs, fats aur complete nutrition details dikhayega.
+            </p>
+
+            <div class="row-grid">
+              <button type="button" class="btn-soft" id="startCamBtn">Start Camera</button>
+              <button type="button" class="btn-soft" id="captureScanBtn">Scan Now</button>
+            </div>
+
             <div class="field">
-              <label for="foodPhotoUpload">Upload Food Image</label>
+              <label for="foodPhotoUpload">Or Upload Food Image</label>
               <input type="file" id="foodPhotoUpload" accept="image/*" capture="environment" />
             </div>
 
             <div class="field">
-              <label for="foodQuickPreset">Or Select Food Type</label>
+              <label for="foodQuickPreset">Food Profile / Sample Scan</label>
               <select id="foodQuickPreset">
-                <option value="grilled_chicken_rice">Chicken & Rice Bowl</option>
+                <option value="chicken_rice">Chicken & Rice Bowl</option>
                 <option value="eggs_oats">Eggs, Oats & Banana</option>
                 <option value="biryani_plate">Chicken Biryani Plate</option>
-                <option value="beef_steak">Beef / Steak & Potatoes</option>
+                <option value="beef_steak">Beef Steak & Potatoes</option>
                 <option value="lentils_roti">Daal & Roti Meal</option>
                 <option value="whey_shake">Protein Shake & Fruit</option>
               </select>
             </div>
 
-            <img id="foodPhotoPreview" class="food-img-preview" alt="Uploaded food photo" />
+            <div class="scanner-stage">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <img id="foodPhotoPreview" alt="Scanned food preview" />
+              <div class="scanner-placeholder" id="scannerIdleMsg">
+                Camera start karein, photo upload karein, ya <strong>Scan Now</strong> daba kar food scan karein.
+              </div>
+              <div class="scan-laser" id="scanLaserLine"></div>
+            </div>
 
-            <div class="info-box" id="foodAnalysisBox">
-              <div style="font-weight:800;color:#38bdf8;" id="scanTitle">Food Scan Summary</div>
-              <div class="kpi-sub" id="scanNote">Upload a food photo or choose a food type to see full calories & protein.</div>
+            <div class="scan-bar-wrap">
+              <div class="scan-bar-fill" id="scanProgressBar"></div>
+            </div>
+            <div class="kpi-sub" id="scanStatusText" style="margin-top:6px;">Scanner ready.</div>
+
+            <div class="info-box">
+              <div style="font-weight:800;color:#22d3ee;" id="scanResultName">Food Scan Result</div>
+              <div class="kpi-sub" id="scanResultDetails">Scan or select a meal to inspect nutrition breakdown.</div>
               <div class="detail-grid">
-                <div class="mini-stat"><strong id="scanCal">0 kcal</strong><span>Calories</span></div>
-                <div class="mini-stat"><strong id="scanPro">0 g</strong><span>Protein</span></div>
-                <div class="mini-stat"><strong id="scanCarb">0 g</strong><span>Carbs</span></div>
-                <div class="mini-stat"><strong id="scanFat">0 g</strong><span>Fats</span></div>
+                <div class="mini-stat"><strong id="scanOutCal">0 kcal</strong><span>Calories</span></div>
+                <div class="mini-stat"><strong id="scanOutPro">0 g</strong><span>Protein</span></div>
+                <div class="mini-stat"><strong id="scanOutCarb">0 g</strong><span>Carbs</span></div>
+                <div class="mini-stat"><strong id="scanOutFat">0 g</strong><span>Fats</span></div>
               </div>
             </div>
           </div>
 
           <div>
-            <h3 style="margin-bottom:8px;">Log Meal to Your Account</h3>
+            <h3 style="margin-bottom:8px;">Save Scanned Meal to Account</h3>
             <div class="row-grid">
               <div class="field">
                 <label for="mFoodName">Food Name</label>
@@ -663,54 +854,12 @@
               </div>
             </div>
             <div class="field">
-              <label for="mFoodNotes">Serving & Health Details</label>
-              <input type="text" id="mFoodNotes" placeholder="e.g. 1 plate (~350g), high protein meal, fiber rich" />
+              <label for="mFoodNotes">Full Details (Serving, Macros & Notes)</label>
+              <input type="text" id="mFoodNotes" placeholder="Serving size, protein quality & meal notes" />
             </div>
             <button type="button" class="btn-grad" id="addMealEntryBtn">Save Meal to Account</button>
 
             <div class="list" id="mealEntriesList"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: ALL BODY MUSCLES EXERCISE VISUALS -->
-      <div class="panel" id="muscleTab">
-        <div class="two-col">
-          <div>
-            <h3 style="margin-bottom:8px;">All Body Muscles — Exercise Guide</h3>
-            <p class="kpi-sub" style="margin-bottom:12px;">
-              Kisi bhi body muscle group ko select karein — us ki exercise visual illustration,
-              target muscles, aur proper form tips samne aa jayengi.
-            </p>
-
-            <div class="field">
-              <label for="muscleGroupSelect">Choose Muscle Group</label>
-              <select id="muscleGroupSelect">
-                <option value="chest">Chest (Pectoralis Major & Minor)</option>
-                <option value="back">Back (Latissimus Dorsi & Traps)</option>
-                <option value="shoulders">Shoulders (Anterior, Lateral & Rear Delts)</option>
-                <option value="biceps">Biceps & Forearms</option>
-                <option value="triceps">Triceps (Long, Lateral & Medial Heads)</option>
-                <option value="legs">Legs (Quads, Hamstrings & Glutes)</option>
-                <option value="abs">Abs & Core</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="muscleExerciseSelect">Exercise Variation</label>
-              <select id="muscleExerciseSelect"></select>
-            </div>
-
-            <div class="info-box">
-              <div style="font-weight:800;color:#c084fc;margin-bottom:4px;" id="exGuideTitle">Exercise Guide</div>
-              <div class="kpi-sub" id="exGuideDesc"></div>
-              <div style="margin-top:8px;font-size:0.86rem;color:#6ee7b7;" id="exGuideForm"></div>
-            </div>
-          </div>
-
-          <div class="muscle-card">
-            <div class="muscle-svg-wrap" id="muscleIllustrationBox"></div>
-            <div class="tag-pill" id="muscleHighlightLabel">Active Muscle: Chest</div>
           </div>
         </div>
       </div>
@@ -760,7 +909,7 @@
             <div class="row-grid">
               <div class="field">
                 <label for="strLiftName">Exercise Lift</label>
-                <input type="text" id="strLiftName" placeholder="e.g. Incline Press / Squat" />
+                <input type="text" id="strLiftName" placeholder="e.g. Bench Press / Squat" />
               </div>
               <div class="field">
                 <label for="strKg">Weight (kg)</label>
@@ -782,10 +931,11 @@
 
   <script>
     (function () {
-      var PREFIX = "quartz_user_profile_v1_";
-      var LAST_EMAIL_KEY = "quartz_last_google_email_v1";
+      var PREFIX = "quartz_user_profile_v3_";
+      var LAST_EMAIL_KEY = "quartz_last_google_email_v3";
       var currentEmail = "";
       var state = null;
+      var camStream = null;
 
       function emptyAccountState(email, name, goal, focus) {
         return {
@@ -849,7 +999,6 @@
             data = emptyAccountState(clean);
           }
         } else {
-          // Brand new Google account starts from 0
           data = emptyAccountState(
             clean,
             optionalProfile && optionalProfile.name,
@@ -882,7 +1031,6 @@
         document.getElementById("appView").style.display = viewId === "appView" ? "block" : "none";
       }
 
-      // Navigation between Welcome, Google Auth, and App
       document.getElementById("goRegisterBtn").addEventListener("click", function () {
         document.getElementById("authError").textContent = "";
         showView("authView");
@@ -960,407 +1108,13 @@
         });
       }
 
-      // Food Nutrition Profiles & Photo Analyzer
-      var FOOD_DB = {
-        grilled_chicken_rice: {
-          name: "Chicken & Rice Bowl",
-          cal: 560,
-          pro: 46,
-          carb: 62,
-          fat: 11,
-          notes: "Lean protein + complex carbs • ~360g serving • High satiety"
-        },
-        eggs_oats: {
-          name: "Eggs, Oats & Banana",
-          cal: 510,
-          pro: 26,
-          carb: 58,
-          fat: 18,
-          notes: "Balanced breakfast • ~320g serving • Good fiber & amino acids"
-        },
-        biryani_plate: {
-          name: "Chicken Biryani Plate",
-          cal: 720,
-          pro: 32,
-          carb: 88,
-          fat: 25,
-          notes: "Full meal plate (~420g) • High energy carbs & moderate protein"
-        },
-        beef_steak: {
-          name: "Beef Steak & Potatoes",
-          cal: 640,
-          pro: 48,
-          carb: 46,
-          fat: 26,
-          notes: "Dense muscle-building meal • Rich in protein, iron & creatine"
-        },
-        lentils_roti: {
-          name: "Daal & Roti Meal",
-          cal: 470,
-          pro: 19,
-          carb: 66,
-          fat: 12,
-          notes: "Plant protein + fiber • Good everyday home meal"
-        },
-        whey_shake: {
-          name: "Protein Shake & Fruit",
-          cal: 310,
-          pro: 32,
-          carb: 28,
-          fat: 6,
-          notes: "Fast post-workout recovery • Low fat, high protein"
-        }
-      };
-
-      function applyFoodEstimate(keyOrFilename) {
-        var lower = (keyOrFilename || "").toLowerCase();
-        var chosenKey = FOOD_DB[keyOrFilename] ? keyOrFilename : "grilled_chicken_rice";
-        if (!FOOD_DB[keyOrFilename]) {
-          if (lower.indexOf("egg") !== -1 || lower.indexOf("oat") !== -1) chosenKey = "eggs_oats";
-          else if (lower.indexOf("biryani") !== -1 || lower.indexOf("rice") !== -1) chosenKey = "biryani_plate";
-          else if (lower.indexOf("beef") !== -1 || lower.indexOf("steak") !== -1 || lower.indexOf("meat") !== -1) chosenKey = "beef_steak";
-          else if (lower.indexOf("daal") !== -1 || lower.indexOf("dal") !== -1 || lower.indexOf("roti") !== -1) chosenKey = "lentils_roti";
-          else if (lower.indexOf("shake") !== -1 || lower.indexOf("whey") !== -1 || lower.indexOf("protein") !== -1) chosenKey = "whey_shake";
-        }
-        var item = FOOD_DB[chosenKey];
-        document.getElementById("scanTitle").textContent = "Detected: " + item.name;
-        document.getElementById("scanNote").textContent = item.notes;
-        document.getElementById("scanCal").textContent = item.cal + " kcal";
-        document.getElementById("scanPro").textContent = item.pro + " g";
-        document.getElementById("scanCarb").textContent = item.carb + " g";
-        document.getElementById("scanFat").textContent = item.fat + " g";
-
-        document.getElementById("mFoodName").value = item.name;
-        document.getElementById("mFoodCal").value = item.cal;
-        document.getElementById("mFoodPro").value = item.pro;
-        document.getElementById("mFoodCarb").value = item.carb;
-        document.getElementById("mFoodFat").value = item.fat;
-        document.getElementById("mFoodNotes").value = item.notes;
-      }
-
-      document.getElementById("foodQuickPreset").addEventListener("change", function () {
-        applyFoodEstimate(this.value);
-      });
-
-      document.getElementById("foodPhotoUpload").addEventListener("change", function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var reader = new FileReader();
-        reader.onload = function () {
-          var img = document.getElementById("foodPhotoPreview");
-          img.src = reader.result;
-          img.style.display = "block";
-        };
-        reader.readAsDataURL(file);
-        applyFoodEstimate(file.name);
-      });
-
-      document.getElementById("addMealEntryBtn").addEventListener("click", function () {
-        if (!state) return;
-        var name = document.getElementById("mFoodName").value.trim() || "Custom Food";
-        var cal = Number(document.getElementById("mFoodCal").value) || 0;
-        var pro = Number(document.getElementById("mFoodPro").value) || 0;
-        var carb = Number(document.getElementById("mFoodCarb").value) || 0;
-        var fat = Number(document.getElementById("mFoodFat").value) || 0;
-        var notes = document.getElementById("mFoodNotes").value.trim() || "Logged meal";
-        if (cal <= 0 && pro <= 0 && carb <= 0 && fat <= 0) return;
-
-        state.meals.unshift({
-          id: Date.now(),
-          name: name,
-          cal: cal,
-          pro: pro,
-          carb: carb,
-          fat: fat,
-          notes: notes
-        });
-        saveAccount();
-      });
-
-      window.deleteMeal = function (id) {
-        if (!state) return;
-        state.meals = state.meals.filter(function (m) { return m.id !== id; });
-        saveAccount();
-      };
-
-      // All Body Muscles Visual Guides
-      var MUSCLE_DATA = {
+      // AI Generated Man — Complete All-Muscles Exercises Library + Auto Tour
+      var COACH_EXERCISES = {
         chest: {
-          label: "Active Muscle: Chest (Pectorals)",
-          exercises: [
-            { name: "Flat Barbell / Dumbbell Press", desc: "Builds overall thickness and pressing power across mid-chest.", form: "Form: Shoulder blades tucked back, wrists stacked over elbows, lower with control." },
-            { name: "Incline Press (30°)", desc: "Targets upper chest shelf and front delts.", form: "Form: Keep lower back slightly natural, press up and slightly inward." }
-          ],
-          highlight: "chest"
-        },
-        back: {
-          label: "Active Muscle: Back (Lats & Upper Back)",
-          exercises: [
-            { name: "Lat Pulldown / Pull-Up", desc: "Widens the lats for a V-taper back.", form: "Form: Pull elbows down toward ribs, avoid swinging torso." },
-            { name: "Seated / Bent-Over Row", desc: "Builds mid-back density, rhomboids, and rear delts.", form: "Form: Squeeze shoulder blades together at peak contraction." }
-          ],
-          highlight: "back"
-        },
-        shoulders: {
-          label: "Active Muscle: Shoulders (Deltoids)",
-          exercises: [
-            { name: "Overhead Shoulder Press", desc: "Builds strong front and side delts plus overhead stability.", form: "Form: Brace core, press straight up without over-arching lower back." },
-            { name: "Lateral Raises", desc: "Isolates side delts to broaden shoulder width.", form: "Form: Slight bend in elbows, lift up to shoulder height only." }
-          ],
-          highlight: "shoulders"
-        },
-        biceps: {
-          label: "Active Muscle: Biceps & Forearms",
-          exercises: [
-            { name: "Standing Dumbbell / Barbell Curl", desc: "Targets biceps brachii peak and arm thickness.", form: "Form: Keep elbows pinned beside torso; do not use momentum." },
-            { name: "Hammer Curl", desc: "Hits brachialis and forearms for thicker arm profile.", form: "Form: Palms facing each other throughout the curl." }
-          ],
-          highlight: "arms"
-        },
-        triceps: {
-          label: "Active Muscle: Triceps",
-          exercises: [
-            { name: "Cable Rope Tricep Pushdown", desc: "Targets lateral and medial heads for arm lock-out strength.", form: "Form: Keep upper arms still, extend elbows fully and spread rope ends." },
-            { name: "Overhead Tricep Extension", desc: "Stretches and trains the long head of the triceps.", form: "Form: Keep elbows pointed forward/upward with steady control." }
-          ],
-          highlight: "arms"
-        },
-        legs: {
-          label: "Active Muscle: Legs (Quads, Hamstrings & Glutes)",
-          exercises: [
-            { name: "Barbell / Goblet Squat", desc: "Complete lower-body compound lift for quads, glutes, and core.", form: "Form: Chest proud, push knees out in line with toes, hit controlled depth." },
-            { name: "Romanian Deadlift (RDL)", desc: "Targets hamstrings and glutes with hip-hinge mechanics.", form: "Form: Soft knee bend, push hips back with flat spine, keep bar close." }
-          ],
-          highlight: "legs"
-        },
-        abs: {
-          label: "Active Muscle: Abs & Core",
-          exercises: [
-            { name: "Cable / Floor Crunch", desc: "Targets rectus abdominis for core tension and definition.", form: "Form: Exhale while curling ribs toward pelvis; avoid pulling neck." },
-            { name: "Hanging Leg Raise / Plank", desc: "Strengthens lower abs and deep core stability.", form: "Form: Posterior pelvic tilt, steady breathing, zero lower-back sag." }
-          ],
-          highlight: "abs"
-        }
-      };
-
-      function buildMuscleSvg(zone) {
-        var cChest = zone === "chest" ? "#ec4899" : "#253454";
-        var cAbs = zone === "abs" ? "#f59e0b" : "#1e2a45";
-        var cArms = zone === "arms" ? "#22d3ee" : "#3b82f6";
-        var cLegs = zone === "legs" ? "#10b981" : "#3b82f6";
-        var cShoulders = zone === "shoulders" ? "#c084fc" : "#60a5fa";
-        var cBackStroke = zone === "back" ? "#f43f5e" : "#93c5fd";
-
-        return (
-          '<svg viewBox="0 0 220 310" width="100%" height="260" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="6" y="6" width="208" height="298" rx="16" fill="#080c16" stroke="#1e293b"/>' +
-          '<!-- Head -->' +
-          '<circle cx="110" cy="44" r="18" fill="#e2e8f0"/>' +
-          '<!-- Shoulders -->' +
-          '<circle cx="76" cy="76" r="11" fill="' + cShoulders + '"/>' +
-          '<circle cx="144" cy="76" r="11" fill="' + cShoulders + '"/>' +
-          '<!-- Torso -->' +
-          '<rect x="82" y="68" width="56" height="44" rx="10" fill="' + cChest + '" stroke="' + cBackStroke + '" stroke-width="2"/>' +
-          '<rect x="86" y="114" width="48" height="46" rx="9" fill="' + cAbs + '"/>' +
-          '<!-- Arms -->' +
-          '<line x1="72" y1="84" x2="52" y2="128" stroke="' + cArms + '" stroke-width="11" stroke-linecap="round"/>' +
-          '<line x1="52" y1="128" x2="58" y2="172" stroke="' + cArms + '" stroke-width="9" stroke-linecap="round"/>' +
-          '<line x1="148" y1="84" x2="168" y2="128" stroke="' + cArms + '" stroke-width="11" stroke-linecap="round"/>' +
-          '<line x1="168" y1="128" x2="162" y2="172" stroke="' + cArms + '" stroke-width="9" stroke-linecap="round"/>' +
-          '<!-- Legs -->' +
-          '<line x1="92" y1="162" x2="84" y2="225" stroke="' + cLegs + '" stroke-width="14" stroke-linecap="round"/>' +
-          '<line x1="84" y1="225" x2="82" y2="282" stroke="' + cLegs + '" stroke-width="11" stroke-linecap="round"/>' +
-          '<line x1="128" y1="162" x2="136" y2="225" stroke="' + cLegs + '" stroke-width="14" stroke-linecap="round"/>' +
-          '<line x1="136" y1="225" x2="138" y2="282" stroke="' + cLegs + '" stroke-width="11" stroke-linecap="round"/>' +
-          '</svg>'
-        );
-      }
-
-      function renderMuscleGuide() {
-        var groupKey = document.getElementById("muscleGroupSelect").value;
-        var group = MUSCLE_DATA[groupKey] || MUSCLE_DATA.chest;
-        var exSelect = document.getElementById("muscleExerciseSelect");
-
-        if (exSelect.getAttribute("data-group") !== groupKey) {
-          var opts = "";
-          for (var i = 0; i < group.exercises.length; i++) {
-            opts += '<option value="' + i + '">' + group.exercises[i].name + '</option>';
-          }
-          exSelect.innerHTML = opts;
-          exSelect.setAttribute("data-group", groupKey);
-          exSelect.value = "0";
-        }
-
-        var idx = Number(exSelect.value) || 0;
-        var ex = group.exercises[idx] || group.exercises[0];
-
-        document.getElementById("exGuideTitle").textContent = ex.name;
-        document.getElementById("exGuideDesc").textContent = ex.desc;
-        document.getElementById("exGuideForm").textContent = ex.form;
-        document.getElementById("muscleHighlightLabel").textContent = group.label;
-        document.getElementById("kpiActiveMuscle").textContent = "Selected: " + group.label.replace("Active Muscle: ", "");
-        document.getElementById("muscleIllustrationBox").innerHTML = buildMuscleSvg(group.highlight);
-      }
-
-      document.getElementById("muscleGroupSelect").addEventListener("change", renderMuscleGuide);
-      document.getElementById("muscleExerciseSelect").addEventListener("change", renderMuscleGuide);
-
-      // Days Split & Muscle Power
-      document.getElementById("splitDayPicker").addEventListener("change", function () {
-        if (!state) return;
-        state.currentDay = this.value;
-        saveAccount();
-      });
-
-      document.getElementById("saveDayFocusBtn").addEventListener("click", function () {
-        if (!state) return;
-        var foc = document.getElementById("splitFocusText").value.trim();
-        state.split[state.currentDay].focus = foc;
-        saveAccount();
-      });
-
-      document.getElementById("addSplitExBtn").addEventListener("click", function () {
-        if (!state) return;
-        var n = document.getElementById("splitExName").value.trim();
-        var s = document.getElementById("splitExSets").value.trim() || "3 x 10";
-        if (!n) return;
-        state.split[state.currentDay].exercises.push({
-          id: Date.now(),
-          name: n,
-          sets: s,
-          done: false
-        });
-        document.getElementById("splitExName").value = "";
-        document.getElementById("splitExSets").value = "";
-        saveAccount();
-      });
-
-      window.toggleSplitEx = function (id) {
-        if (!state) return;
-        var arr = state.split[state.currentDay].exercises;
-        for (var i = 0; i < arr.length; i++) {
-          if (arr[i].id === id) arr[i].done = !arr[i].done;
-        }
-        saveAccount();
-      };
-
-      window.deleteSplitEx = function (id) {
-        if (!state) return;
-        state.split[state.currentDay].exercises = state.split[state.currentDay].exercises.filter(function (x) { return x.id !== id; });
-        saveAccount();
-      };
-
-      document.getElementById("addStrengthBtn").addEventListener("click", function () {
-        if (!state) return;
-        var lift = document.getElementById("strLiftName").value.trim() || "Strength Lift";
-        var kg = Number(document.getElementById("strKg").value) || 0;
-        var reps = Number(document.getElementById("strReps").value) || 0;
-        if (kg <= 0 || reps <= 0) return;
-        state.strength.unshift({
-          id: Date.now(),
-          lift: lift,
-          kg: kg,
-          reps: reps
-        });
-        document.getElementById("strLiftName").value = "";
-        document.getElementById("strKg").value = "";
-        document.getElementById("strReps").value = "";
-        saveAccount();
-      });
-
-      window.deleteStrength = function (id) {
-        if (!state) return;
-        state.strength = state.strength.filter(function (s) { return s.id !== id; });
-        saveAccount();
-      };
-
-      function renderApp() {
-        if (!state) return;
-
-        document.getElementById("activeAccountPill").textContent =
-          "Google Linked: " + state.email + " • " + state.name + " (" + state.focus + ")";
-
-        // Totals from meals (starts at 0 for new user)
-        var calSum = 0, proSum = 0, carbSum = 0, fatSum = 0;
-        var mealsHtml = "";
-        for (var i = 0; i < state.meals.length; i++) {
-          var m = state.meals[i];
-          calSum += Number(m.cal) || 0;
-          proSum += Number(m.pro) || 0;
-          carbSum += Number(m.carb) || 0;
-          fatSum += Number(m.fat) || 0;
-          mealsHtml +=
-            '<div class="row-item">' +
-            '<div><strong>' + m.name + '</strong> — <span style="color:#38bdf8;font-weight:700;">' + m.cal + ' kcal</span>' +
-            '<div class="kpi-sub">Protein: ' + m.pro + 'g • Carbs: ' + m.carb + 'g • Fats: ' + m.fat + 'g</div>' +
-            '<div class="kpi-sub">' + (m.notes || "") + '</div></div>' +
-            '<button type="button" class="btn-del" onclick="deleteMeal(' + m.id + ')">Delete</button>' +
-            '</div>';
-        }
-
-        document.getElementById("kpiCal").textContent = calSum + " kcal";
-        document.getElementById("kpiGoal").textContent = "Goal: " + state.goal + " kcal";
-        document.getElementById("kpiPro").textContent = proSum + " g";
-        document.getElementById("kpiMacros").textContent = "Carbs: " + carbSum + "g • Fats: " + fatSum + "g";
-        document.getElementById("mealEntriesList").innerHTML =
-          mealsHtml || '<div class="kpi-sub">Abhi 0 meals save hain — photo upload ya form se meal add karein.</div>';
-
-        // Split
-        document.getElementById("splitDayPicker").value = state.currentDay;
-        var dayObj = state.split[state.currentDay];
-        document.getElementById("splitFocusText").value = dayObj.focus || "";
-
-        var doneCount = 0;
-        var splitHtml = "";
-        for (var s = 0; s < dayObj.exercises.length; s++) {
-          var ex = dayObj.exercises[s];
-          if (ex.done) doneCount++;
-          splitHtml +=
-            '<div class="row-item">' +
-            '<div><input type="checkbox" ' + (ex.done ? "checked" : "") + ' onchange="toggleSplitEx(' + ex.id + ')" /> ' +
-            '<span class="' + (ex.done ? "done" : "") + '"><strong>' + ex.name + '</strong> (' + ex.sets + ')</span></div>' +
-            '<button type="button" class="btn-del" onclick="deleteSplitEx(' + ex.id + ')">Delete</button>' +
-            '</div>';
-        }
-        document.getElementById("splitWorkoutsList").innerHTML =
-          splitHtml || '<div class="kpi-sub">' + state.currentDay + ' ke liye abhi 0 exercises hain.</div>';
-
-        // Strength & 1RM
-        var best1RM = 0;
-        var strengthHtml = "";
-        for (var k = 0; k < state.strength.length; k++) {
-          var st = state.strength[k];
-          var est = Math.round(st.kg * (1 + st.reps / 30));
-          if (est > best1RM) best1RM = est;
-          strengthHtml +=
-            '<div class="row-item">' +
-            '<div><strong>' + st.lift + '</strong> — ' + st.kg + ' kg × ' + st.reps + ' reps' +
-            '<div class="kpi-sub">Estimated 1RM: ~' + est + ' kg • Volume: ' + (st.kg * st.reps) + ' kg</div></div>' +
-            '<button type="button" class="btn-del" onclick="deleteStrength(' + st.id + ')">Delete</button>' +
-            '</div>';
-        }
-        document.getElementById("strengthList").innerHTML =
-          strengthHtml || '<div class="kpi-sub">Abhi 0 strength sets logged hain.</div>';
-
-        document.getElementById("kpiSplit").textContent = doneCount + " / " + dayObj.exercises.length + " Done";
-        document.getElementById("kpiStrength").textContent =
-          state.strength.length ? ("Best Est. 1RM: ~" + best1RM + " kg") : "Est. 1RM Best: —";
-      }
-
-      // Initialize defaults & start cleanly at center Welcome screen
-      applyFoodEstimate("grilled_chicken_rice");
-      renderMuscleGuide();
-
-      var lastEmail = "";
-      try {
-        lastEmail = normalizeEmail(localStorage.getItem(LAST_EMAIL_KEY) || "");
-      } catch (e) {}
-      if (lastEmail) {
-        document.getElementById("googleEmailInput").value = lastEmail;
-      }
-
-      showView("welcomeView");
-    })();
-  </script>
-</body>
-</html>
+          badge: "Highlighting: Chest (Pectorals)",
+          items: [
+            {
+              title: "Flat Chest Press",
+              motion: "chest_press",
+              summary: "Mid
+  
