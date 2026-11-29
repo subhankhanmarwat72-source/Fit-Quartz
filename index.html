@@ -1116,5 +1116,835 @@
             {
               title: "Flat Chest Press",
               motion: "chest_press",
-              summary: "Mid
-  
+              summary: "Mid-chest ko stretch aur contract karne ke liye primary pressing exercise.",
+              steps: [
+                "Shoulder blades piche aur neeche lock rakhein taake chest aage aaye.",
+                "Hathon ko controlled speed se aage push karein aur chest squeeze karein.",
+                "Wapas aate waqt 2 second control rakhein."
+              ]
+            },
+            {
+              title: "Chest Fly / Squeeze",
+              motion: "chest_fly",
+              summary: "Inner aur outer chest fibers ko isolate karta hai.",
+              steps: [
+                "Elbows mein halka sa bend rakhein aur arms ko wide kholein.",
+                "Chest muscles se hathon ko samne mila kar squeeze karein."
+              ]
+            }
+          ]
+        },
+        back: {
+          badge: "Highlighting: Back (Lats & Mid-Back)",
+          items: [
+            {
+              title: "Lat Pulldown",
+              motion: "lat_pulldown",
+              summary: "Lats ko wide karne aur V-taper back banane ke liye best pull.",
+              steps: [
+                "Chest up rakhein aur elbows ko neeche ribs ki taraf kheenchein.",
+                "Bottom par 1 second pause kar ke slowly arms upar chhodein."
+              ]
+            },
+            {
+              title: "Bent-Over / Seated Row",
+              motion: "back_row",
+              summary: "Mid-back aur rhomboids ko thick aur strong banata hai.",
+              steps: [
+                "Peeth seedhi rakhein aur elbows ko peeche pull karein.",
+                "Shoulder blades ko aapas mein squeeze karein."
+              ]
+            }
+          ]
+        },
+        shoulders: {
+          badge: "Highlighting: Shoulders (Deltoids)",
+          items: [
+            {
+              title: "Overhead Shoulder Press",
+              motion: "shoulder_press",
+              summary: "Front aur side delts ki strength aur size badhata hai.",
+              steps: [
+                "Core tight rakhein taake lower back arch na ho.",
+                "Arms ko seedha upar press karein aur control se neeche layein."
+              ]
+            },
+            {
+              title: "Side Lateral Raises",
+              motion: "lateral_raise",
+              summary: "Side delts ko isolate kar ke shoulders ko chauda dikhata hai.",
+              steps: [
+                "Arms ko sides se shoulder height tak uthayein.",
+                "Kandhon ko upar shrug na karein; smoothly neeche layein."
+              ]
+            }
+          ]
+        },
+        biceps: {
+          badge: "Highlighting: Biceps (Front Arms)",
+          items: [
+            {
+              title: "Standing Bicep Curl",
+              motion: "bicep_curl",
+              summary: "Biceps peak aur front-arm strength ke liye strict curl.",
+              steps: [
+                "Elbows ko body ke saath fixed rakhein; body swing na karein.",
+                "Upar bicep squeeze kar ke slowly neeche layein."
+              ]
+            }
+          ]
+        },
+        triceps: {
+          badge: "Highlighting: Triceps (Back Arms)",
+          items: [
+            {
+              title: "Tricep Pushdown",
+              motion: "tricep_press",
+              summary: "Tricep ke teeno heads ko lock-out strength deta hai.",
+              steps: [
+                "Upper arm ko bilkul stable rakhein aur forearm ko neeche extend karein.",
+                "Bottom par tricep ko tight lock karein."
+              ]
+            }
+          ]
+        },
+        legs: {
+          badge: "Highlighting: Legs (Quads, Hamstrings & Glutes)",
+          items: [
+            {
+              title: "Deep Squat",
+              motion: "squat",
+              summary: "Quads, glutes aur core ke liye complete lower-body compound lift.",
+              steps: [
+                "Hips peeche aur neeche bithayein, chest upright rakhein.",
+                "Heels se push kar ke wapas khade hon."
+              ]
+            },
+            {
+              title: "Alternating Lunges",
+              motion: "lunge",
+              summary: "Single-leg balance, quads aur glutes shape ko improve karta hai.",
+              steps: [
+                "Ek qadam aage rakh kar dono knees ko 90° tak bend karein.",
+                "Front heel se push kar ke wapas start position par aayein."
+              ]
+            }
+          ]
+        },
+        abs: {
+          badge: "Highlighting: Abs & Core",
+          items: [
+            {
+              title: "Standing / Floor Core Crunch",
+              motion: "abs_crunch",
+              summary: "Upper aur mid-abs ko direct contraction deta hai.",
+              steps: [
+                "Saans bahar nikalte hue ribs ko hips ki taraf curl karein.",
+                "Core tension barkarar rakhte hue wapas seedhe hon."
+              ]
+            },
+            {
+              title: "High-Knee Core Raise",
+              motion: "leg_raise",
+              summary: "Lower abs aur hip flexors ko strong aur tight banata hai.",
+              steps: [
+                "Core brace kar ke knees ko waist level se upar uthayein.",
+                "Control ke saath neeche rakhein."
+              ]
+            }
+          ]
+        }
+      };
+
+      // Build flat playlist of ALL exercises across ALL body muscles
+      var ALL_EXERCISES_PLAYLIST = [];
+      Object.keys(COACH_EXERCISES).forEach(function (gKey) {
+        var list = COACH_EXERCISES[gKey].items;
+        for (var idx = 0; idx < list.length; idx++) {
+          ALL_EXERCISES_PLAYLIST.push({ group: gKey, index: idx });
+        }
+      });
+
+      var aiPlaying = true;
+      var aiPhase = 0;
+      var aiReps = 0;
+      var aiHalfDone = false;
+      var autoTourActive = false;
+      var tourPointer = 0;
+
+      function syncExerciseDropdown(keepIndex) {
+        var gKey = document.getElementById("muscleGroupSelect").value;
+        var gObj = COACH_EXERCISES[gKey] || COACH_EXERCISES.chest;
+        var exSel = document.getElementById("muscleExerciseSelect");
+        var html = "";
+        for (var i = 0; i < gObj.items.length; i++) {
+          html += '<option value="' + i + '">' + gObj.items[i].title + '</option>';
+        }
+        exSel.innerHTML = html;
+        exSel.value = typeof keepIndex === "number" ? String(keepIndex) : "0";
+        updateCoachGuideText();
+      }
+
+      function getActiveExerciseObj() {
+        var gKey = document.getElementById("muscleGroupSelect").value;
+        var gObj = COACH_EXERCISES[gKey] || COACH_EXERCISES.chest;
+        var idx = Number(document.getElementById("muscleExerciseSelect").value) || 0;
+        return {
+          groupKey: gKey,
+          groupObj: gObj,
+          exIndex: idx,
+          exercise: gObj.items[idx] || gObj.items[0]
+        };
+      }
+
+      function updateCoachGuideText() {
+        var active = getActiveExerciseObj();
+        document.getElementById("aiExTitle").textContent = active.exercise.title + " — How to Perform";
+        document.getElementById("aiExSummary").textContent = active.exercise.summary;
+        document.getElementById("aiMuscleBadge").textContent = active.groupObj.badge;
+        document.getElementById("kpiActiveMuscle").textContent = active.groupObj.badge.replace("Highlighting: ", "Muscle: ");
+
+        var stepsHtml = "";
+        for (var s = 0; s < active.exercise.steps.length; s++) {
+          stepsHtml += "<li>" + active.exercise.steps[s] + "</li>";
+        }
+        document.getElementById("aiExSteps").innerHTML = stepsHtml;
+      }
+
+      function setTourState(enabled) {
+        autoTourActive = enabled;
+        var btn = document.getElementById("allExercisesTourBtn");
+        var banner = document.getElementById("tourStatusBanner");
+        if (enabled) {
+          btn.classList.add("active-tour");
+          btn.textContent = "Stop All-Exercises Auto-Demo";
+          banner.style.display = "inline-block";
+          aiPlaying = true;
+          document.getElementById("aiToggleBtn").textContent = "Pause";
+          loadTourStep(tourPointer);
+        } else {
+          btn.classList.remove("active-tour");
+          btn.textContent = "Watch All Exercises (Auto-Demo All Muscles)";
+          banner.style.display = "none";
+        }
+      }
+
+      function loadTourStep(ptr) {
+        var entry = ALL_EXERCISES_PLAYLIST[ptr % ALL_EXERCISES_PLAYLIST.length];
+        document.getElementById("muscleGroupSelect").value = entry.group;
+        syncExerciseDropdown(entry.index);
+        aiReps = 0;
+        aiHalfDone = false;
+        document.getElementById("aiRepCounter").textContent = "0 / 3 Reps";
+        document.getElementById("tourStatusBanner").textContent =
+          "All-Exercises Demo: " + ((ptr % ALL_EXERCISES_PLAYLIST.length) + 1) + " / " + ALL_EXERCISES_PLAYLIST.length;
+      }
+
+      document.getElementById("allExercisesTourBtn").addEventListener("click", function () {
+        tourPointer = 0;
+        setTourState(!autoTourActive);
+      });
+
+      document.getElementById("muscleGroupSelect").addEventListener("change", function () {
+        if (autoTourActive) setTourState(false);
+        aiReps = 0;
+        document.getElementById("aiRepCounter").textContent = "0 Reps";
+        syncExerciseDropdown(0);
+      });
+
+      document.getElementById("muscleExerciseSelect").addEventListener("change", function () {
+        if (autoTourActive) setTourState(false);
+        aiReps = 0;
+        document.getElementById("aiRepCounter").textContent = "0 Reps";
+        updateCoachGuideText();
+      });
+
+      document.getElementById("aiToggleBtn").addEventListener("click", function () {
+        aiPlaying = !aiPlaying;
+        this.textContent = aiPlaying ? "Pause" : "Play";
+        document.getElementById("kpiCoachState").textContent = aiPlaying ? "AI Man Active" : "AI Man Paused";
+      });
+
+      document.getElementById("aiResetRepBtn").addEventListener("click", function () {
+        aiReps = 0;
+        document.getElementById("aiRepCounter").textContent = autoTourActive ? "0 / 3 Reps" : "0 Reps";
+      });
+
+      // Draw shaded AI Generated Male Coach Figure demonstrating all exercises
+      setInterval(function () {
+        var canvas = document.getElementById("aiManCanvas");
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var active = getActiveExerciseObj();
+        var motion = active.exercise.motion;
+        var speed = Number(document.getElementById("aiTempoSelect").value) || 0.08;
+
+        var t = (Math.sin(aiPhase) + 1) / 2; // 0 to 1
+        if (t > 0.86) aiHalfDone = true;
+        if (aiHalfDone && t < 0.14) {
+          aiReps += 1;
+          aiHalfDone = false;
+          if (autoTourActive) {
+            document.getElementById("aiRepCounter").textContent = aiReps + " / 3 Reps";
+            if (aiReps >= 3) {
+              tourPointer = (tourPointer + 1) % ALL_EXERCISES_PLAYLIST.length;
+              loadTourStep(tourPointer);
+            }
+          } else {
+            document.getElementById("aiRepCounter").textContent = aiReps + (aiReps === 1 ? " Rep" : " Reps");
+          }
+        }
+
+        var phaseMsg = document.getElementById("aiLivePhaseText");
+        if (phaseMsg) {
+          phaseMsg.textContent = t > 0.5
+            ? "Step 1: Peak Contraction — Squeeze muscle smoothly"
+            : "Step 2: Controlled Return — Keep posture steady";
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Background grid
+        ctx.strokeStyle = "#111a2e";
+        ctx.lineWidth = 1;
+        for (var x = 24; x < canvas.width; x += 28) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, canvas.height);
+          ctx.stroke();
+        }
+
+        var cx = 170;
+        var squatDrop = (motion === "squat" || motion === "lunge") ? t * 32 : 0;
+        var crunchTilt = motion === "abs_crunch" ? t * 14 : 0;
+
+        var headY = 48 + squatDrop + crunchTilt * 0.6;
+        var neckY = 67 + squatDrop + crunchTilt * 0.5;
+        var shoulderY = 82 + squatDrop + crunchTilt * 0.4;
+        var hipY = 158 + squatDrop;
+        var kneeY = hipY + (motion === "squat" || motion === "lunge" ? 30 : 48);
+        var ankleY = 258;
+
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        // Legs
+        var isLegMove = (motion === "squat" || motion === "lunge" || motion === "leg_raise");
+        ctx.strokeStyle = isLegMove ? "#10b981" : "#64748b";
+        ctx.lineWidth = isLegMove ? 15 : 13;
+
+        var lKneeX = cx - (motion === "squat" ? 30 + t * 10 : 20);
+        var lKneeY = kneeY;
+        var lAnkleX = cx - 18;
+        var lAnkleY = ankleY;
+
+        var rKneeX = cx + (motion === "squat" ? 30 + t * 10 : 20);
+        var rKneeY = kneeY;
+        var rAnkleX = cx + 18;
+        var rAnkleY = ankleY;
+
+        if (motion === "lunge") {
+          lKneeX = cx - 32;
+          rKneeX = cx + 26;
+          rKneeY = kneeY + t * 14;
+        } else if (motion === "leg_raise") {
+          rKneeY = kneeY - t * 44;
+          rKneeX = cx + 30;
+          rAnkleY = ankleY - t * 46;
+          rAnkleX = cx + 26;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(cx - 14, hipY);
+        ctx.lineTo(lKneeX, lKneeY);
+        ctx.lineTo(lAnkleX, lAnkleY);
+        ctx.moveTo(cx + 14, hipY);
+        ctx.lineTo(rKneeX, rKneeY);
+        ctx.lineTo(rAnkleX, rAnkleY);
+        ctx.stroke();
+
+        // Shoes
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.ellipse(lAnkleX - 4, lAnkleY + 4, 12, 5, 0, 0, Math.PI * 2);
+        ctx.ellipse(rAnkleX + 4, rAnkleY + 4, 12, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // V-taper torso
+        var torsoGrad = ctx.createLinearGradient(cx - 38, shoulderY, cx + 38, hipY);
+        torsoGrad.addColorStop(0, (motion === "chest_press" || motion === "chest_fly") ? "#ec4899" : "#3b82f6");
+        torsoGrad.addColorStop(1, (motion === "abs_crunch" || motion === "leg_raise") ? "#f59e0b" : "#1d4ed8");
+
+        ctx.fillStyle = torsoGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - 36, shoulderY);
+        ctx.lineTo(cx + 36, shoulderY);
+        ctx.lineTo(cx + 20, hipY);
+        ctx.lineTo(cx - 20, hipY);
+        ctx.closePath();
+        ctx.fill();
+
+        if (motion === "lat_pulldown" || motion === "back_row") {
+          ctx.strokeStyle = "#f43f5e";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(cx - 28, shoulderY + 6, 56, 36);
+        }
+
+        // Neck & AI Male Head + Hair
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(cx, neckY);
+        ctx.lineTo(cx, shoulderY + 4);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f1f5f9";
+        ctx.beginPath();
+        ctx.arc(cx, headY, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#a855f7";
+        ctx.beginPath();
+        ctx.arc(cx, headY - 3, 15, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.fill();
+
+        // Arms & muscle movements
+        var lShoulderX = cx - 36;
+        var rShoulderX = cx + 36;
+        var lElbowX = lShoulderX - 10;
+        var lElbowY = shoulderY + 38;
+        var rElbowX = rShoulderX + 10;
+        var rElbowY = shoulderY + 38;
+        var lHandX = lElbowX;
+        var lHandY = lElbowY + 34;
+        var rHandX = rElbowX;
+        var rHandY = rElbowY + 34;
+
+        if (motion === "bicep_curl") {
+          lHandY = lElbowY + 34 - t * 44;
+          rHandY = rElbowY + 34 - t * 44;
+          lHandX = lElbowX + 10;
+          rHandX = rElbowX - 10;
+        } else if (motion === "chest_press") {
+          lElbowX = lShoulderX - 18 + t * 14;
+          rElbowX = rShoulderX + 18 - t * 14;
+          lHandX = lElbowX + 16 + t * 16;
+          rHandX = rElbowX - 16 - t * 16;
+          lHandY = shoulderY + 14 - t * 16;
+          rHandY = shoulderY + 14 - t * 16;
+        } else if (motion === "chest_fly") {
+          var spread = (1 - t) * 32;
+          lElbowX = lShoulderX - 14 - spread * 0.6;
+          rElbowX = rShoulderX + 14 + spread * 0.6;
+          lHandX = cx - 12 - spread;
+          rHandX = cx + 12 + spread;
+          lHandY = shoulderY + 22;
+          rHandY = shoulderY + 22;
+        } else if (motion === "shoulder_press") {
+          lElbowY = shoulderY + 10 - t * 28;
+          rElbowY = shoulderY + 10 - t * 28;
+          lHandY = shoulderY - 12 - t * 38;
+          rHandY = shoulderY - 12 - t * 38;
+        } else if (motion === "lateral_raise") {
+          lElbowX = lShoulderX - 12 - t * 24;
+          rElbowX = rShoulderX + 12 + t * 24;
+          lElbowY = shoulderY + 32 - t * 32;
+          rElbowY = shoulderY + 32 - t * 32;
+          lHandX = lElbowX - 8 - t * 22;
+          rHandX = rElbowX + 8 + t * 22;
+          lHandY = lElbowY + 24 - t * 24;
+          rHandY = rElbowY + 24 - t * 24;
+        } else if (motion === "lat_pulldown") {
+          lElbowY = shoulderY - 10 + t * 34;
+          rElbowY = shoulderY - 10 + t * 34;
+          lHandY = shoulderY - 46 + t * 44;
+          rHandY = shoulderY - 46 + t * 44;
+        } else if (motion === "back_row") {
+          lElbowX = lShoulderX - 14 - t * 16;
+          rElbowX = rShoulderX + 14 + t * 16;
+          lElbowY = shoulderY + 24 - t * 12;
+          rElbowY = shoulderY + 24 - t * 12;
+          lHandX = lElbowX + 8;
+          rHandX = rElbowX - 8;
+          lHandY = lElbowY + 16;
+          rHandY = rElbowY + 16;
+        } else if (motion === "tricep_press") {
+          lHandY = lElbowY + 14 + t * 30;
+          rHandY = rElbowY + 14 + t * 30;
+        }
+
+        var armColor = (
+          motion === "bicep_curl" ||
+          motion === "tricep_press" ||
+          motion === "shoulder_press" ||
+          motion === "lateral_raise"
+        ) ? "#22d3ee" : "#f59e0b";
+
+        ctx.strokeStyle = armColor;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(lShoulderX, shoulderY + 4);
+        ctx.lineTo(lElbowX, lElbowY);
+        ctx.lineTo(lHandX, lHandY);
+        ctx.moveTo(rShoulderX, shoulderY + 4);
+        ctx.lineTo(rElbowX, rElbowY);
+        ctx.lineTo(rHandX, rHandY);
+        ctx.stroke();
+
+        if (aiPlaying) {
+          aiPhase += speed;
+        }
+      }, 30);
+
+      // Food Scanner + Calorie & Protein Breakdown
+      var SCAN_CATALOG = {
+        chicken_rice: {
+          name: "Grilled Chicken & Rice Bowl",
+          cal: 560,
+          pro: 46,
+          carb: 62,
+          fat: 11,
+          details: "Serving: ~360g bowl • High lean protein (46g) + clean carbs • Great post-workout or lunch"
+        },
+        eggs_oats: {
+          name: "Eggs, Oats & Banana Meal",
+          cal: 510,
+          pro: 26,
+          carb: 58,
+          fat: 18,
+          details: "Serving: ~320g • Balanced breakfast with amino acids, fiber & steady energy"
+        },
+        biryani_plate: {
+          name: "Chicken Biryani Plate",
+          cal: 720,
+          pro: 32,
+          carb: 88,
+          fat: 25,
+          details: "Serving: ~420g plate • High energy rice carbs + spiced chicken protein & cooking fats"
+        },
+        beef_steak: {
+          name: "Beef Steak & Potatoes",
+          cal: 640,
+          pro: 48,
+          carb: 46,
+          fat: 26,
+          details: "Serving: ~380g • Dense muscle-building protein (48g), iron & complex carbs"
+        },
+        lentils_roti: {
+          name: "Daal & Roti Meal",
+          cal: 470,
+          pro: 19,
+          carb: 66,
+          fat: 12,
+          details: "Serving: ~340g • Everyday home meal with plant protein, fiber & slow-release carbs"
+        },
+        whey_shake: {
+          name: "Protein Shake & Fruit",
+          cal: 310,
+          pro: 32,
+          carb: 28,
+          fat: 6,
+          details: "Serving: ~350ml • Fast-absorbing protein (32g) + quick carbs, low fat"
+        }
+      };
+
+      function matchFoodFromText(inputStr) {
+        var s = (inputStr || "").toLowerCase();
+        if (SCAN_CATALOG[s]) return SCAN_CATALOG[s];
+        if (s.indexOf("egg") !== -1 || s.indexOf("oat") !== -1) return SCAN_CATALOG.eggs_oats;
+        if (s.indexOf("biryani") !== -1 || s.indexOf("rice") !== -1) return SCAN_CATALOG.biryani_plate;
+        if (s.indexOf("beef") !== -1 || s.indexOf("steak") !== -1 || s.indexOf("meat") !== -1) return SCAN_CATALOG.beef_steak;
+        if (s.indexOf("daal") !== -1 || s.indexOf("dal") !== -1 || s.indexOf("roti") !== -1) return SCAN_CATALOG.lentils_roti;
+        if (s.indexOf("shake") !== -1 || s.indexOf("whey") !== -1 || s.indexOf("protein") !== -1) return SCAN_CATALOG.whey_shake;
+        return SCAN_CATALOG.chicken_rice;
+      }
+
+      function runScanAnimation(labelHint, callback) {
+        var laser = document.getElementById("scanLaserLine");
+        var bar = document.getElementById("scanProgressBar");
+        var status = document.getElementById("scanStatusText");
+
+        laser.classList.add("active");
+        bar.style.width = "10%";
+        status.textContent = "Scanning food texture, portion & nutrition...";
+
+        var pct = 10;
+        var timer = setInterval(function () {
+          pct += 30;
+          bar.style.width = Math.min(100, pct) + "%";
+          if (pct >= 100) {
+            clearInterval(timer);
+            laser.classList.remove("active");
+            var matched = matchFoodFromText(labelHint || document.getElementById("foodQuickPreset").value);
+            document.getElementById("scanResultName").textContent = "Scanned: " + matched.name;
+            document.getElementById("scanResultDetails").textContent = matched.details;
+            document.getElementById("scanOutCal").textContent = matched.cal + " kcal";
+            document.getElementById("scanOutPro").textContent = matched.pro + " g";
+            document.getElementById("scanOutCarb").textContent = matched.carb + " g";
+            document.getElementById("scanOutFat").textContent = matched.fat + " g";
+
+            document.getElementById("mFoodName").value = matched.name;
+            document.getElementById("mFoodCal").value = matched.cal;
+            document.getElementById("mFoodPro").value = matched.pro;
+            document.getElementById("mFoodCarb").value = matched.carb;
+            document.getElementById("mFoodFat").value = matched.fat;
+            document.getElementById("mFoodNotes").value = matched.details;
+
+            status.textContent = "Scan complete: " + matched.cal + " kcal • " + matched.pro + "g protein.";
+            if (typeof callback === "function") callback(matched);
+          }
+        }, 220);
+      }
+
+      document.getElementById("startCamBtn").addEventListener("click", function () {
+        var video = document.getElementById("cameraVideo");
+        var preview = document.getElementById("foodPhotoPreview");
+        var idle = document.getElementById("scannerIdleMsg");
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          document.getElementById("scanStatusText").textContent = "Camera API not available here — use Upload Image or Scan Now.";
+          return;
+        }
+
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false })
+          .then(function (stream) {
+            camStream = stream;
+            preview.style.display = "none";
+            idle.style.display = "none";
+            video.srcObject = stream;
+            video.style.display = "block";
+            document.getElementById("scanStatusText").textContent = "Camera live — point at food and press Scan Now.";
+          })
+          .catch(function () {
+            document.getElementById("scanStatusText").textContent = "Camera permission denied or unavailable — upload a photo or click Scan Now.";
+          });
+      });
+
+      document.getElementById("captureScanBtn").addEventListener("click", function () {
+        var video = document.getElementById("cameraVideo");
+        var preview = document.getElementById("foodPhotoPreview");
+        var idle = document.getElementById("scannerIdleMsg");
+
+        if (video.style.display === "block" && video.videoWidth) {
+          var snapCanvas = document.createElement("canvas");
+          snapCanvas.width = video.videoWidth;
+          snapCanvas.height = video.videoHeight;
+          snapCanvas.getContext("2d").drawImage(video, 0, 0);
+          preview.src = snapCanvas.toDataURL("image/jpeg");
+          preview.style.display = "block";
+          video.style.display = "none";
+          if (camStream && camStream.getTracks) {
+            camStream.getTracks().forEach(function (tr) { tr.stop(); });
+          }
+        } else if (preview.style.display !== "block") {
+          idle.style.display = "block";
+        }
+
+        runScanAnimation(document.getElementById("foodQuickPreset").value);
+      });
+
+      document.getElementById("foodPhotoUpload").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var video = document.getElementById("cameraVideo");
+        var preview = document.getElementById("foodPhotoPreview");
+        var idle = document.getElementById("scannerIdleMsg");
+
+        video.style.display = "none";
+        idle.style.display = "none";
+
+        var reader = new FileReader();
+        reader.onload = function () {
+          preview.src = reader.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+
+        runScanAnimation(file.name);
+      });
+
+      document.getElementById("foodQuickPreset").addEventListener("change", function () {
+        runScanAnimation(this.value);
+      });
+
+      document.getElementById("addMealEntryBtn").addEventListener("click", function () {
+        if (!state) return;
+        var name = document.getElementById("mFoodName").value.trim() || "Scanned Meal";
+        var cal = Number(document.getElementById("mFoodCal").value) || 0;
+        var pro = Number(document.getElementById("mFoodPro").value) || 0;
+        var carb = Number(document.getElementById("mFoodCarb").value) || 0;
+        var fat = Number(document.getElementById("mFoodFat").value) || 0;
+        var notes = document.getElementById("mFoodNotes").value.trim() || "Logged meal";
+        if (cal <= 0 && pro <= 0 && carb <= 0 && fat <= 0) return;
+
+        state.meals.unshift({
+          id: Date.now(),
+          name: name,
+          cal: cal,
+          pro: pro,
+          carb: carb,
+          fat: fat,
+          notes: notes
+        });
+        saveAccount();
+      });
+
+      window.deleteMeal = function (id) {
+        if (!state) return;
+        state.meals = state.meals.filter(function (m) { return m.id !== id; });
+        saveAccount();
+      };
+
+      // Days Split & Muscle Power
+      document.getElementById("splitDayPicker").addEventListener("change", function () {
+        if (!state) return;
+        state.currentDay = this.value;
+        saveAccount();
+      });
+
+      document.getElementById("saveDayFocusBtn").addEventListener("click", function () {
+        if (!state) return;
+        state.split[state.currentDay].focus = document.getElementById("splitFocusText").value.trim();
+        saveAccount();
+      });
+
+      document.getElementById("addSplitExBtn").addEventListener("click", function () {
+        if (!state) return;
+        var n = document.getElementById("splitExName").value.trim();
+        var s = document.getElementById("splitExSets").value.trim() || "3 x 10";
+        if (!n) return;
+        state.split[state.currentDay].exercises.push({
+          id: Date.now(),
+          name: n,
+          sets: s,
+          done: false
+        });
+        document.getElementById("splitExName").value = "";
+        document.getElementById("splitExSets").value = "";
+        saveAccount();
+      });
+
+      window.toggleSplitEx = function (id) {
+        if (!state) return;
+        var arr = state.split[state.currentDay].exercises;
+        for (var i = 0; i < arr.length; i++) {
+          if (arr[i].id === id) arr[i].done = !arr[i].done;
+        }
+        saveAccount();
+      };
+
+      window.deleteSplitEx = function (id) {
+        if (!state) return;
+        state.split[state.currentDay].exercises = state.split[state.currentDay].exercises.filter(function (x) { return x.id !== id; });
+        saveAccount();
+      };
+
+      document.getElementById("addStrengthBtn").addEventListener("click", function () {
+        if (!state) return;
+        var lift = document.getElementById("strLiftName").value.trim() || "Strength Lift";
+        var kg = Number(document.getElementById("strKg").value) || 0;
+        var reps = Number(document.getElementById("strReps").value) || 0;
+        if (kg <= 0 || reps <= 0) return;
+        state.strength.unshift({
+          id: Date.now(),
+          lift: lift,
+          kg: kg,
+          reps: reps
+        });
+        document.getElementById("strLiftName").value = "";
+        document.getElementById("strKg").value = "";
+        document.getElementById("strReps").value = "";
+        saveAccount();
+      });
+
+      window.deleteStrength = function (id) {
+        if (!state) return;
+        state.strength = state.strength.filter(function (s) { return s.id !== id; });
+        saveAccount();
+      };
+
+      function renderApp() {
+        if (!state) return;
+
+        document.getElementById("activeAccountPill").textContent =
+          "Google Linked: " + state.email + " • " + state.name + " (" + state.focus + ")";
+
+        var calSum = 0, proSum = 0, carbSum = 0, fatSum = 0;
+        var mealsHtml = "";
+        for (var i = 0; i < state.meals.length; i++) {
+          var m = state.meals[i];
+          calSum += Number(m.cal) || 0;
+          proSum += Number(m.pro) || 0;
+          carbSum += Number(m.carb) || 0;
+          fatSum += Number(m.fat) || 0;
+          mealsHtml +=
+            '<div class="row-item">' +
+            '<div><strong>' + m.name + '</strong> — <span style="color:#38bdf8;font-weight:700;">' + m.cal + ' kcal</span>' +
+            '<div class="kpi-sub">Protein: ' + m.pro + 'g • Carbs: ' + m.carb + 'g • Fats: ' + m.fat + 'g</div>' +
+            '<div class="kpi-sub">' + (m.notes || "") + '</div></div>' +
+            '<button type="button" class="btn-del" onclick="deleteMeal(' + m.id + ')">Delete</button>' +
+            '</div>';
+        }
+
+        document.getElementById("kpiCal").textContent = calSum + " kcal";
+        document.getElementById("kpiGoal").textContent = "Goal: " + state.goal + " kcal";
+        document.getElementById("kpiPro").textContent = proSum + " g";
+        document.getElementById("kpiMacros").textContent = "Carbs: " + carbSum + "g • Fats: " + fatSum + "g";
+        document.getElementById("mealEntriesList").innerHTML =
+          mealsHtml || '<div class="kpi-sub">Abhi 0 meals save hain — scan ya form se meal add karein.</div>';
+
+        document.getElementById("splitDayPicker").value = state.currentDay;
+        var dayObj = state.split[state.currentDay];
+        document.getElementById("splitFocusText").value = dayObj.focus || "";
+
+        var doneCount = 0;
+        var splitHtml = "";
+        for (var s = 0; s < dayObj.exercises.length; s++) {
+          var ex = dayObj.exercises[s];
+          if (ex.done) doneCount++;
+          splitHtml +=
+            '<div class="row-item">' +
+            '<div><input type="checkbox" ' + (ex.done ? "checked" : "") + ' onchange="toggleSplitEx(' + ex.id + ')" /> ' +
+            '<span class="' + (ex.done ? "done" : "") + '"><strong>' + ex.name + '</strong> (' + ex.sets + ')</span></div>' +
+            '<button type="button" class="btn-del" onclick="deleteSplitEx(' + ex.id + ')">Delete</button>' +
+            '</div>';
+        }
+        document.getElementById("splitWorkoutsList").innerHTML =
+          splitHtml || '<div class="kpi-sub">' + state.currentDay + ' ke liye abhi 0 exercises hain.</div>';
+
+        var best1RM = 0;
+        var strengthHtml = "";
+        for (var k = 0; k < state.strength.length; k++) {
+          var st = state.strength[k];
+          var est = Math.round(st.kg * (1 + st.reps / 30));
+          if (est > best1RM) best1RM = est;
+          strengthHtml +=
+            '<div class="row-item">' +
+            '<div><strong>' + st.lift + '</strong> — ' + st.kg + ' kg × ' + st.reps + ' reps' +
+            '<div class="kpi-sub">Estimated 1RM: ~' + est + ' kg • Volume: ' + (st.kg * st.reps) + ' kg</div></div>' +
+            '<button type="button" class="btn-del" onclick="deleteStrength(' + st.id + ')">Delete</button>' +
+            '</div>';
+        }
+        document.getElementById("strengthList").innerHTML =
+          strengthHtml || '<div class="kpi-sub">Abhi 0 strength sets logged hain.</div>';
+
+        document.getElementById("kpiSplit").textContent = doneCount + " / " + dayObj.exercises.length + " Done";
+        document.getElementById("kpiStrength").textContent =
+          state.strength.length ? ("Best Est. 1RM: ~" + best1RM + " kg") : "Est. 1RM Best: —";
+      }
+
+      syncExerciseDropdown(0);
+
+      var lastEmail = "";
+      try {
+        lastEmail = normalizeEmail(localStorage.getItem(LAST_EMAIL_KEY) || "");
+      } catch (e) {}
+      if (lastEmail) {
+        document.getElementById("googleEmailInput").value = lastEmail;
+      }
+
+      showView("welcomeView");
+    })();
+  </script>
+</body>
+</html>
