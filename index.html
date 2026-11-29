@@ -3,150 +3,215 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quartz — AI Fitness, Calories, Split & Muscle Studio</title>
+  <title>Quartz Fitness</title>
   <style>
-    :root {
-      --bg: #07090d;
-      --surface: #0e121a;
-      --surface-2: #151b26;
-      --border: #232c3d;
-      --text: #f5f7fb;
-      --muted: #98a4b8;
-      --accent: #3b82f6;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px;
-      line-height: 1.45;
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #090c10;
+      color: #f3f6fc;
     }
-
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
+    .box {
+      max-width: 900px;
+      margin: 20px auto;
+      background: #121722;
+      border: 1px solid #263147;
+      border-radius: 14px;
+      padding: 20px;
     }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    /* Auth / Register + Google Link Screen */
-    #authScreen {
-      max-width: 520px;
-      margin: 28px auto;
-      background: linear-gradient(180deg, #111724 0%, #0b0e14 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    .brand-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #93c5fd;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    #authScreen h1 {
-      font-size: 1.75rem;
-      margin-bottom: 6px;
-    }
-
-    #authScreen p.desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    input, select {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: var(--accent);
-    }
-
-    .btn {
-      background: var(--accent);
-      color: #ffffff;
+    button {
+      background: #3b82f6;
+      color: #fff;
       border: none;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 10px 16px;
-      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
+      margin-top: 8px;
     }
-
-    .btn:hover {
-      background: #2563eb;
+    input, select {
+      background: #0b0f17;
+      color: #fff;
+      border: 1px solid #263147;
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin: 6px 4px 6px 0;
     }
-
-    .btn-google {
-      width: 100%;
-      background: #ffffff;
-      color: #111827;
-      border: 1px solid #d1d5db;
+    .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .card {
+      flex: 1 1 200px;
+      background: #171e2c;
+      border: 1px solid #28354f;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+      padding: 12px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      height: 220px;
+      background: #0a0d14;
+      border: 1px solid #263147;
+      border-radius: 10px;
       margin-top: 10px;
     }
+  </style>
+</head>
+<body>
+  <div class="box" id="authBox">
+    <h1>Quartz Fitness</h1>
+    <p style="color:#9aa7bd;">Register karein ya Google email link kar ke app kholein.</p>
+    <input type="text" id="uName" placeholder="Your Name" />
+    <input type="email" id="uGoogle" placeholder="Google Email (e.g. name@gmail.com)" />
+    <button type="button" id="startBtn">Register & Link Google</button>
+  </div>
 
-    .btn-google:hover {
-      background: #f3f4f6;
-    }
+  <div class="box" id="appBox" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h2 style="margin:0;">Quartz Fitness Studio</h2>
+        <div id="userInfo" style="color:#93c5fd;font-size:0.9rem;"></div>
+      </div>
+      <button type="button" id="backBtn" style="background:#243047;">Back to Register</button>
+    </div>
 
-    .btn-sec {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 1
+    <div class="row">
+      <div class="card">
+        <div style="font-size:0.8rem;color:#9aa7bd;">TOTAL CALORIES</div>
+        <div id="calTotal" style="font-size:1.4rem;font-weight:800;">0 kcal</div>
+        <input type="text" id="mName" placeholder="Food name" />
+        <input type="number" id="mCal" placeholder="Calories" />
+        <button type="button" id="addMeal">Add Meal</button>
+        <div id="mealList" style="margin-top:8px;font-size:0.9rem;"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.8rem;color:#9aa7bd;">DAYS SPLIT</div>
+        <select id="dayPick">
+          <option>Monday - Chest</option>
+          <option>Tuesday - Back</option>
+          <option>Wednesday - Legs</option>
+          <option>Thursday - Shoulders</option>
+          <option>Friday - Arms</option>
+          <option>Saturday - Full Body</option>
+        </select>
+        <input type="text" id="exPick" placeholder="Exercise name" />
+        <button type="button" id="addEx">Add Split Workout</button>
+        <div id="exList" style="margin-top:8px;font-size:0.9rem;"></div>
+      </div>
+
+      <div class="card">
+        <div style="font-size:0.8rem;color:#9aa7bd;">MUSCLE POWER</div>
+        <div id="pwrTotal" style="font-size:1.4rem;font-weight:800;">0 kg vol</div>
+        <input type="number" id="wKg" placeholder="Weight (kg)" />
+        <input type="number" id="wReps" placeholder="Reps" />
+        <button type="button" id="addPwr">Log Lift</button>
+        <div id="pwrList" style="margin-top:8px;font-size:0.9rem;"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px;">
+      <div style="font-size:0.8rem;color:#9aa7bd;">AI ANIMATED BODY EXERCISE</div>
+      <select id="aiEx">
+        <option value="curl">Bicep Curl</option>
+        <option value="squat">Squat</option>
+        <option value="press">Shoulder Press</option>
+      </select>
+      <canvas id="demoCanvas" width="320" height="220"></canvas>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var totalCal = 0, totalVol = 0, angle = 0;
+
+      document.getElementById("startBtn").onclick = function () {
+        var name = document.getElementById("uName").value.trim() || "Member";
+        var gMail = document.getElementById("uGoogle").value.trim() || "Google Not Linked";
+        document.getElementById("userInfo").textContent = name + " • Google: " + gMail;
+        document.getElementById("authBox").style.display = "none";
+        document.getElementById("appBox").style.display = "block";
+      };
+
+      document.getElementById("backBtn").onclick = function () {
+        document.getElementById("appBox").style.display = "none";
+        document.getElementById("authBox").style.display = "block";
+      };
+
+      document.getElementById("addMeal").onclick = function () {
+        var n = document.getElementById("mName").value.trim();
+        var c = Number(document.getElementById("mCal").value) || 0;
+        if (!n || !c) return;
+        totalCal += c;
+        document.getElementById("calTotal").textContent = totalCal + " kcal";
+        var div = document.createElement("div");
+        div.textContent = "• " + n + " (" + c + " kcal)";
+        document.getElementById("mealList").appendChild(div);
+        document.getElementById("mName").value = "";
+        document.getElementById("mCal").value = "";
+      };
+
+      document.getElementById("addEx").onclick = function () {
+        var d = document.getElementById("dayPick").value;
+        var e = document.getElementById("exPick").value.trim();
+        if (!e) return;
+        var div = document.createElement("div");
+        div.textContent = "• [" + d + "] " + e;
+        document.getElementById("exList").appendChild(div);
+        document.getElementById("exPick").value = "";
+      };
+
+      document.getElementById("addPwr").onclick = function () {
+        var kg = Number(document.getElementById("wKg").value) || 0;
+        var reps = Number(document.getElementById("wReps").value) || 0;
+        if (!kg || !reps) return;
+        totalVol += kg * reps;
+        var est1rm = Math.round(kg * (1 + reps / 30));
+        document.getElementById("pwrTotal").textContent = totalVol + " kg vol";
+        var div = document.createElement("div");
+        div.textContent = "• " + kg + "kg x " + reps + " (1RM ~" + est1rm + "kg)";
+        document.getElementById("pwrList").appendChild(div);
+        document.getElementById("wKg").value = "";
+        document.getElementById("wReps").value = "";
+      };
+
+      setInterval(function () {
+        var cv = document.getElementById("demoCanvas");
+        if (!cv || !cv.getContext) return;
+        var ctx = cv.getContext("2d");
+        var mode = document.getElementById("aiEx").value;
+        var s = (Math.sin(angle) + 1) / 2;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+
+        var drop = mode === "squat" ? s * 28 : 0;
+        var arm = mode === "press" ? (100 - s * 36) : (115 - s * 24);
+
+        ctx.strokeStyle = "#60a5fa";
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.moveTo(160, 80 + drop);
+        ctx.lineTo(160, 140 + drop);
+        ctx.lineTo(138, 195);
+        ctx.moveTo(160, 140 + drop);
+        ctx.lineTo(182, 195);
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.arc(160, 56 + drop, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#22c55e";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(120, arm);
+        ctx.lineTo(200, arm);
+        ctx.stroke();
+
+        angle += 0.07;
+      }, 30);
+    })();
+  </script>
+</body>
+</html>
