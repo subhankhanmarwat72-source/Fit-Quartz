@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quartz — Clean Multi-Section Fitness & Food Scanner</title>
+  <title>Quartz — Pro AI Fitness, Anatomy Coach & Food Scanner</title>
   <style>
     :root {
       --bg: #06080d;
       --card: #0d121d;
-      --card-2: #141c2e;
-      --border: #23304a;
+      --card-2: #141b2b;
+      --border: #24304a;
       --text: #f8fafc;
       --muted: #98a9c4;
       --blue: #3b82f6;
@@ -30,18 +30,18 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(168, 85, 247, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.13), transparent 38%),
-        radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.10), transparent 42%),
+        radial-gradient(circle at 12% 8%, rgba(168, 85, 247, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.12), transparent 42%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 18px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .shell {
-      max-width: 1040px;
+      max-width: 1200px;
       margin: 0 auto;
     }
 
@@ -55,31 +55,31 @@
     }
 
     .welcome-box {
-      max-width: 620px;
+      max-width: 650px;
       width: 100%;
-      background: linear-gradient(145deg, rgba(20, 28, 46, 0.96), rgba(10, 14, 24, 0.99));
-      border: 1px solid rgba(139, 92, 246, 0.42);
+      background: linear-gradient(145deg, rgba(20, 27, 43, 0.97), rgba(10, 14, 24, 0.99));
+      border: 1px solid rgba(139, 92, 246, 0.45);
       border-radius: 24px;
       padding: 42px 28px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 45px rgba(59, 130, 246, 0.15);
     }
 
-    .badge {
+    .glow-badge {
       display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #fde047;
-      background: rgba(168, 85, 247, 0.18);
+      color: #fef08a;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25));
       border: 1px solid rgba(250, 204, 21, 0.35);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .welcome-title {
-      font-size: 2.3rem;
+      font-size: 2.35rem;
       font-weight: 900;
       background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
       -webkit-background-clip: text;
@@ -94,7 +94,7 @@
       margin-bottom: 26px;
     }
 
-    /* 2. GOOGLE ACCOUNT LINK / REGISTER SCREEN */
+    /* 2. GOOGLE REGISTER / LINK SCREEN */
     #authView {
       display: none;
       min-height: calc(100vh - 36px);
@@ -103,9 +103,9 @@
     }
 
     .auth-box {
-      max-width: 500px;
+      max-width: 520px;
       width: 100%;
-      background: var(--card);
+      background: linear-gradient(160deg, #131a2b, #0c101b);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 28px 24px;
@@ -113,7 +113,7 @@
     }
 
     .auth-box h2 {
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       margin-bottom: 6px;
       background: linear-gradient(90deg, #22d3ee, #c084fc);
       -webkit-background-clip: text;
@@ -154,32 +154,40 @@
       border-color: var(--cyan);
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-    }
-
-    .row-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-    }
-
     .btn-grad {
       width: 100%;
       background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec4899);
-      color: #fff;
+      color: #ffffff;
       border: none;
       border-radius: 12px;
       padding: 11px 16px;
       font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
 
     .btn-grad:hover {
       opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .btn-tour {
+      width: 100%;
+      background: linear-gradient(90deg, #06b6d4, #10b981);
+      color: #041311;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .btn-tour.active-tour {
+      background: linear-gradient(90deg, #f59e0b, #f43f5e);
+      color: #ffffff;
     }
 
     .btn-google {
@@ -199,6 +207,10 @@
       margin-top: 8px;
     }
 
+    .btn-google:hover {
+      background: #f1f5f9;
+    }
+
     .g-badge {
       width: 22px;
       height: 22px;
@@ -210,6 +222,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
     }
 
     .btn-soft {
@@ -261,7 +274,7 @@
       min-height: 18px;
     }
 
-    /* 3. SEPARATE SECTION WORKSPACE */
+    /* 3. MAIN WORKSPACE */
     #appView {
       display: none;
     }
@@ -276,12 +289,13 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px 18px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .account-chip {
+    .pill {
       display: inline-flex;
       align-items: center;
+      gap: 8px;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -292,75 +306,17 @@
       margin-top: 6px;
     }
 
-    /* Separate Section Navigation */
-    .section-nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .sec-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .sec-btn.active {
-      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    .section-box {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-    }
-
-    .section-box.active {
-      display: block;
-    }
-
-    .section-head {
-      margin-bottom: 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-head h3 {
-      font-size: 1.25rem;
-      background: linear-gradient(90deg, #38bdf8, #c084fc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-top: 3px;
-    }
-
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 16px;
     }
 
     .kpi {
-      background: var(--card-2);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 15px;
+      border-radius: 16px;
       padding: 15px;
       position: relative;
       overflow: hidden;
@@ -375,10 +331,10 @@
       height: 4px;
     }
 
-    .kpi-a::before { background: linear-gradient(90deg, #38bdf8, #3b82f6); }
-    .kpi-b::before { background: linear-gradient(90deg, #10b981, #22d3ee); }
-    .kpi-c::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
-    .kpi-d::before { background: linear-gradient(90deg, #f59e0b, #f43f5e); }
+    .kpi-1::before { background: linear-gradient(90deg, #38bdf8, #3b82f6); }
+    .kpi-2::before { background: linear-gradient(90deg, #10b981, #22d3ee); }
+    .kpi-3::before { background: linear-gradient(90deg, #a855f7, #ec4899); }
+    .kpi-4::before { background: linear-gradient(90deg, #f59e0b, #f43f5e); }
 
     .kpi-label {
       font-size: 0.75rem;
@@ -399,21 +355,64 @@
       color: var(--muted);
     }
 
-    .box-inner {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
-      margin-top: 12px;
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .row-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Scanner Viewport */
     .scanner-stage {
       position: relative;
       background: #070a12;
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
-      min-height: 200px;
+      min-height: 210px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -427,7 +426,7 @@
       display: none;
     }
 
-    .scanner-idle {
+    .scanner-placeholder {
       padding: 20px;
       text-align: center;
       color: var(--muted);
@@ -473,64 +472,122 @@
       transition: width 0.15s ease;
     }
 
-    .macro-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .macro-tile {
-      background: #080c15;
+    /* Pro Anatomical Athlete Studio */
+    .coach-stage {
+      background: linear-gradient(160deg, #101729, #080c15);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 14px;
       text-align: center;
     }
 
-    .macro-tile strong {
+    canvas#aiManCanvas {
       display: block;
-      font-size: 1rem;
-      color: #38bdf8;
+      width: 100%;
+      max-width: 440px;
+      height: 310px;
+      margin: 0 auto;
+      background: radial-gradient(circle at 50% 30%, #141e33, #070a12);
+      border-radius: 14px;
+      border: 1px solid #22304d;
     }
 
-    .macro-tile span {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .real-media-frame {
+    #customMediaBox {
+      display: none;
+      margin-top: 10px;
       background: #070a12;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      margin-top: 10px;
+      border-radius: 12px;
+      padding: 8px;
     }
 
-    #realExVideo, #realExPhoto {
+    #customExVideo, #customExImg {
       max-width: 100%;
-      max-height: 270px;
+      max-height: 220px;
       border-radius: 10px;
       display: none;
       margin: 0 auto;
     }
 
-    .media-placeholder {
-      padding: 28px 16px;
-      color: var(--muted);
-      font-size: 0.88rem;
+    .tag-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #e9d5ff;
     }
 
-    .steps {
+    .posture-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    .tour-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+
+    .info-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .step-list {
       margin-top: 8px;
       padding-left: 18px;
       color: #cbd5e1;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .steps li {
+    .step-list li {
       margin-bottom: 5px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-stat {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      text-align: center;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1rem;
+      color: #38bdf8;
+    }
+
+    .mini-stat span {
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
     .list {
@@ -540,12 +597,12 @@
       margin-top: 12px;
     }
 
-    .item-row {
+    .row-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: #090d16;
+      background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 11px 14px;
@@ -562,12 +619,11 @@
     <!-- 1. CENTER WELCOME SCREEN -->
     <section id="welcomeView">
       <div class="welcome-box">
-        <div class="badge">Quartz Fitness Studio</div>
+        <div class="glow-badge">Quartz Fitness Studio</div>
         <h1 class="welcome-title">Welcome to Quartz</h1>
         <p class="welcome-sub">
-          Har feature ka apna alag section — Food Scanner with calorie & protein breakdown,
-          Real-Media Exercise Guide (bench, mat & muscle posture instructions), Days Split & Strength,
-          aur Google account auto-save.
+          Pro anatomical male athlete with realistic bench, mat & gym machine postures,
+          live food scanner with calorie & protein breakdown, days split workouts, aur Google account auto-save.
         </p>
         <button type="button" class="btn-grad" id="goRegisterBtn" style="max-width:270px;">
           Continue to Google Link & Setup
@@ -601,7 +657,7 @@
           <input type="text" id="profileNameInput" placeholder="Your Name" />
         </div>
 
-        <div class="row-2">
+        <div class="row-grid">
           <div class="field">
             <label for="profileGoalInput">Daily Calorie Goal</label>
             <input type="number" id="profileGoalInput" value="2300" min="900" max="7000" />
@@ -627,12 +683,12 @@
       </div>
     </section>
 
-    <!-- 3. MAIN APP WITH COMPLETELY SEPARATE SECTIONS -->
+    <!-- 3. MAIN COLORFUL FITNESS SOFTWARE -->
     <section id="appView">
       <div class="topbar">
         <div>
-          <h2 style="font-size:1.3rem;">Quartz</h2>
-          <div class="account-chip" id="activeAccountPill">Google Account: Not Linked</div>
+          <h2 style="font-size:1.35rem;">Quartz Pro Fitness Studio</h2>
+          <div class="pill" id="activeAccountPill">Google Account: Not Linked</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn-soft" id="switchAccountBtn">Switch / Link Google</button>
@@ -641,252 +697,276 @@
         </div>
       </div>
 
-      <!-- SEPARATE SECTION BUTTONS -->
-      <div class="section-nav">
-        <button type="button" class="sec-btn active" data-sec="overviewSec">1. Overview</button>
-        <button type="button" class="sec-btn" data-sec="scannerSec">2. Food Scanner</button>
-        <button type="button" class="sec-btn" data-sec="exerciseSec">3. Exercises & Muscles</button>
-        <button type="button" class="sec-btn" data-sec="splitSec">4. Split & Strength</button>
-      </div>
-
-      <!-- SECTION 1: OVERVIEW -->
-      <div class="section-box active" id="overviewSec">
-        <div class="section-head">
-          <h3>Account Overview</h3>
-          <p>Aap ke linked Google account ka live summary — har tool alag section mein hai taake screen clean rahe.</p>
+      <!-- TOP SUMMARY CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi kpi-1">
+          <div class="kpi-label">Total Calories</div>
+          <div class="kpi-val" id="kpiCal">0 kcal</div>
+          <div class="kpi-sub" id="kpiGoal">Goal: 0 kcal</div>
         </div>
-
-        <div class="kpi-grid">
-          <div class="kpi kpi-a">
-            <div class="kpi-label">Calories</div>
-            <div class="kpi-val" id="ovCal">0 kcal</div>
-            <div class="kpi-sub" id="ovGoal">Goal: 0 kcal</div>
-          </div>
-          <div class="kpi kpi-b">
-            <div class="kpi-label">Protein</div>
-            <div class="kpi-val" id="ovPro">0 g</div>
-            <div class="kpi-sub" id="ovMacros">Carbs: 0g • Fats: 0g</div>
-          </div>
-          <div class="kpi kpi-c">
-            <div class="kpi-label">Selected Muscle</div>
-            <div class="kpi-val" id="ovMuscle">Chest</div>
-            <div class="kpi-sub" id="ovPosture">Flat / Incline Bench</div>
-          </div>
-          <div class="kpi kpi-d">
-            <div class="kpi-label">Split & Strength</div>
-            <div class="kpi-val" id="ovSplit">0 / 0 Done</div>
-            <div class="kpi-sub" id="ovStrength">Best Est. 1RM: —</div>
-          </div>
+        <div class="kpi kpi-2">
+          <div class="kpi-label">Total Protein</div>
+          <div class="kpi-val" id="kpiPro">0 g</div>
+          <div class="kpi-sub" id="kpiMacros">Carbs: 0g • Fats: 0g</div>
         </div>
-
-        <div class="row-3">
-          <button type="button" class="btn-soft" data-jump="scannerSec">Open Food Scanner</button>
-          <button type="button" class="btn-soft" data-jump="exerciseSec">Open Exercises & Muscles</button>
-          <button type="button" class="btn-soft" data-jump="splitSec">Open Split & Strength</button>
+        <div class="kpi kpi-3">
+          <div class="kpi-label">AI Anatomy Coach</div>
+          <div class="kpi-val" id="kpiCoachState">Bench & Muscle Pro</div>
+          <div class="kpi-sub" id="kpiActiveMuscle">Muscle: Chest</div>
+        </div>
+        <div class="kpi kpi-4">
+          <div class="kpi-label">Split & Strength</div>
+          <div class="kpi-val" id="kpiSplit">0 / 0 Done</div>
+          <div class="kpi-sub" id="kpiStrength">Est. 1RM Best: —</div>
         </div>
       </div>
 
-      <!-- SECTION 2: FOOD SCANNER -->
-      <div class="section-box" id="scannerSec">
-        <div class="section-head">
-          <h3>Food Scanner — Calories & Protein Breakdown</h3>
-          <p>Camera se scan karein ya food ki pic upload karein — calories, protein, carbs, fats aur complete meal details yahan milengi.</p>
-        </div>
-
-        <div class="row-2">
-          <button type="button" class="btn-soft" id="startCamBtn">Start Camera</button>
-          <button type="button" class="btn-soft" id="captureScanBtn">Scan Now</button>
-        </div>
-
-        <div class="row-2" style="margin-top:10px;">
-          <div class="field">
-            <label for="foodPhotoUpload">Upload Food Photo</label>
-            <input type="file" id="foodPhotoUpload" accept="image/*" capture="environment" />
-          </div>
-          <div class="field">
-            <label for="foodQuickPreset">Select Food Sample</label>
-            <select id="foodQuickPreset">
-              <option value="chicken_rice">Chicken & Rice Bowl</option>
-              <option value="eggs_oats">Eggs, Oats & Banana</option>
-              <option value="biryani_plate">Chicken Biryani Plate</option>
-              <option value="beef_steak">Beef Steak & Potatoes</option>
-              <option value="lentils_roti">Daal & Roti Meal</option>
-              <option value="whey_shake">Protein Shake & Fruit</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="scanner-stage">
-          <video id="cameraVideo" autoplay playsinline muted></video>
-          <img id="foodPhotoPreview" alt="Scanned food preview" />
-          <div class="scanner-idle" id="scannerIdleMsg">
-            Camera start karein, photo upload karein, ya <strong>Scan Now</strong> daba kar food scan karein.
-          </div>
-          <div class="scan-laser" id="scanLaserLine"></div>
-        </div>
-
-        <div class="scan-bar-wrap">
-          <div class="scan-bar-fill" id="scanProgressBar"></div>
-        </div>
-        <div class="kpi-sub" id="scanStatusText" style="margin-top:6px;">Scanner ready.</div>
-
-        <div class="box-inner">
-          <div style="font-weight:800;color:#22d3ee;" id="scanResultName">Food Scan Result</div>
-          <div class="kpi-sub" id="scanResultDetails">Scan or choose a meal to inspect nutrition details.</div>
-          <div class="macro-grid">
-            <div class="macro-tile"><strong id="scanOutCal">0 kcal</strong><span>Calories</span></div>
-            <div class="macro-tile"><strong id="scanOutPro">0 g</strong><span>Protein</span></div>
-            <div class="macro-tile"><strong id="scanOutCarb">0 g</strong><span>Carbs</span></div>
-            <div class="macro-tile"><strong id="scanOutFat">0 g</strong><span>Fats</span></div>
-          </div>
-        </div>
-
-        <div class="box-inner">
-          <h4 style="margin-bottom:10px;">Save Scanned Meal to Account</h4>
-          <div class="row-2">
-            <div class="field">
-              <label for="mFoodName">Food Name</label>
-              <input type="text" id="mFoodName" placeholder="e.g. Chicken & Rice" />
-            </div>
-            <div class="field">
-              <label for="mFoodCal">Calories (kcal)</label>
-              <input type="number" id="mFoodCal" min="0" placeholder="0" />
-            </div>
-          </div>
-          <div class="row-3">
-            <div class="field">
-              <label for="mFoodPro">Protein (g)</label>
-              <input type="number" id="mFoodPro" min="0" step="0.1" placeholder="0" />
-            </div>
-            <div class="field">
-              <label for="mFoodCarb">Carbs (g)</label>
-              <input type="number" id="mFoodCarb" min="0" step="0.1" placeholder="0" />
-            </div>
-            <div class="field">
-              <label for="mFoodFat">Fats (g)</label>
-              <input type="number" id="mFoodFat" min="0" step="0.1" placeholder="0" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="mFoodNotes">Serving & Meal Details</label>
-            <input type="text" id="mFoodNotes" placeholder="Serving size, protein info & notes" />
-          </div>
-          <button type="button" class="btn-grad" id="addMealEntryBtn">Save Meal</button>
-          <div class="list" id="mealEntriesList"></div>
-        </div>
+      <!-- MAIN TABS -->
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" data-target="coachTab">Pro Athlete & All Exercises</button>
+        <button type="button" class="tab-btn" data-target="scanTab">Food Scanner & Calories</button>
+        <button type="button" class="tab-btn" data-target="splitTab">Days Split & Power</button>
       </div>
 
-      <!-- SECTION 3: EXERCISES & MUSCLES (REAL MEDIA + BENCH/MAT GUIDANCE) -->
-      <div class="section-box" id="exerciseSec">
-        <div class="section-head">
-          <h3>Exercises & Body Muscles Guide</h3>
-          <p>Har muscle group ke liye bench/mat/standing posture guide, step-by-step form, aur apni real exercise photo/video attach karne ka option.</p>
-        </div>
+      <!-- TAB 1: PRO ANATOMICAL ATHLETE DEMONSTRATING BENCH, MAT & STANDING EXERCISES -->
+      <div class="panel active" id="coachTab">
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:8px;">Anatomical Male Athlete — Real Gym Postures</h3>
+            <p class="kpi-sub" style="margin-bottom:12px;">
+              Bench exercises mein athlete <strong>flat bench par leta hua</strong> barbell/dumbbell press karega,
+              aur abs/core exercises mein <strong>gym mat par leta hua</strong> movement dikhayega — shaded muscles ke saath.
+            </p>
 
-        <div class="row-2">
-          <div class="field">
-            <label for="muscleGroupSelect">Body Muscle Group</label>
-            <select id="muscleGroupSelect">
-              <option value="chest">Chest (Pectorals)</option>
-              <option value="back">Back (Lats & Mid-Back)</option>
-              <option value="shoulders">Shoulders (Deltoids)</option>
-              <option value="biceps">Biceps (Brachii)</option>
-              <option value="triceps">Triceps (Brachii)</option>
-              <option value="legs">Legs (Quads, Hamstrings & Glutes)</option>
-              <option value="abs">Abs & Core</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="muscleExerciseSelect">Exercise</label>
-            <select id="muscleExerciseSelect"></select>
-          </div>
-        </div>
+            <button type="button" class="btn-tour" id="allExercisesTourBtn">
+              Watch All Exercises (Auto-Demo All Muscles)
+            </button>
 
-        <div class="box-inner">
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong style="color:#c084fc;font-size:1.05rem;" id="exTitleText">Exercise Title</strong>
-            <span style="color:#38bdf8;font-weight:800;" id="exPostureText">Posture</span>
-          </div>
-          <div class="kpi-sub" id="exSummaryText" style="margin-top:6px;"></div>
-          <ol class="steps" id="exStepsList"></ol>
-        </div>
-
-        <div class="box-inner">
-          <div class="field">
-            <label for="realExMediaInput">Upload Real Exercise Photo or Video Clip</label>
-            <input type="file" id="realExMediaInput" accept="video/*,image/*" />
-          </div>
-          <div class="real-media-frame">
-            <video id="realExVideo" controls loop muted playsinline></video>
-            <img id="realExPhoto" alt="Real exercise demonstration" />
-            <div class="media-placeholder" id="realExPlaceholder">
-              Animated cartoon hata diya gaya hai — yahan apni real gym photo ya exercise video clip upload karein.
+            <div class="row-grid">
+              <div class="field">
+                <label for="muscleGroupSelect">Body Muscle Group</label>
+                <select id="muscleGroupSelect">
+                  <option value="chest">Chest (Pectorals — Bench)</option>
+                  <option value="back">Back (Lats & Mid-Back)</option>
+                  <option value="shoulders">Shoulders (Deltoids)</option>
+                  <option value="biceps">Biceps (Brachii)</option>
+                  <option value="triceps">Triceps (Brachii)</option>
+                  <option value="legs">Legs (Quads, Hamstrings & Glutes)</option>
+                  <option value="abs">Abs & Core (Floor Mat)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="muscleExerciseSelect">Exercise</label>
+                <select id="muscleExerciseSelect"></select>
+              </div>
             </div>
+
+            <div class="row-grid">
+              <div class="field">
+                <label for="aiTempoSelect">Rep Speed</label>
+                <select id="aiTempoSelect">
+                  <option value="0.045">Slow Control</option>
+                  <option value="0.075" selected>Standard Gym Tempo</option>
+                  <option value="0.115">Fast Tempo</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Controls</label>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn-grad" id="aiToggleBtn">Pause</button>
+                  <button type="button" class="btn-soft" id="aiResetRepBtn">0 Reps</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong style="color:#c084fc;font-size:1rem;" id="aiExTitle">Exercise Explanation</strong>
+                <span style="color:#38bdf8;font-weight:800;" id="aiRepCounter">0 Reps</span>
+              </div>
+              <div class="kpi-sub" id="aiExSummary" style="margin-top:6px;"></div>
+              <ol class="step-list" id="aiExSteps"></ol>
+            </div>
+
+            <div class="info-box">
+              <label for="customClipInput" style="display:block;font-size:0.82rem;font-weight:700;color:#93c5fd;margin-bottom:6px;">
+                Optional: Attach Your Own Real Video / GIF Clip for This Exercise
+              </label>
+              <input type="file" id="customClipInput" accept="video/*,image/*" />
+            </div>
+          </div>
+
+          <div class="coach-stage">
+            <canvas id="aiManCanvas" width="440" height="310"></canvas>
+            <div id="customMediaBox">
+              <video id="customExVideo" controls loop muted playsinline></video>
+              <img id="customExImg" alt="Custom exercise demo" />
+            </div>
+            <div>
+              <span class="tag-pill" id="aiMuscleBadge">Active Muscle: Pectoralis Major (Chest)</span>
+              <span class="posture-pill" id="aiPostureBadge">Posture: Lying on Flat Gym Bench</span>
+            </div>
+            <div class="tour-banner" id="tourStatusBanner">All-Exercises Demo: 1 / 12</div>
+            <div class="kpi-sub" id="aiLivePhaseText" style="margin-top:8px;">Athlete demonstrating full range of motion...</div>
           </div>
         </div>
       </div>
 
-      <!-- SECTION 4: DAYS SPLIT & MUSCLE POWER -->
-      <div class="section-box" id="splitSec">
-        <div class="section-head">
-          <h3>Days Split & Muscle Power</h3>
-          <p>Apne haftay ka workout split aur strength lifts (estimated 1RM) manage karein.</p>
-        </div>
+      <!-- TAB 2: FOOD SCANNER & CALORIES -->
+      <div class="panel" id="scanTab">
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:8px;">Food Scanner — Scan Meal for Calories & Protein</h3>
+            <p class="kpi-sub" style="margin-bottom:12px;">
+              Camera se scan karein ya food ki photo upload karein — scanner meal scan kar ke
+              calories, protein, carbs, fats aur complete nutrition details dikhayega.
+            </p>
 
-        <div class="box-inner">
-          <h4 style="margin-bottom:10px;">Days Split Workout Schedule</h4>
-          <div class="row-2">
+            <div class="row-grid">
+              <button type="button" class="btn-soft" id="startCamBtn">Start Camera</button>
+              <button type="button" class="btn-soft" id="captureScanBtn">Scan Now</button>
+            </div>
+
             <div class="field">
-              <label for="splitDayPicker">Select Day</label>
-              <select id="splitDayPicker">
-                <option value="Monday">Monday</option>
-                <option value="Tuesday">Tuesday</option>
-                <option value="Wednesday">Wednesday</option>
-                <option value="Thursday">Thursday</option>
-                <option value="Friday">Friday</option>
-                <option value="Saturday">Saturday</option>
-                <option value="Sunday">Sunday</option>
+              <label for="foodPhotoUpload">Or Upload Food Image</label>
+              <input type="file" id="foodPhotoUpload" accept="image/*" capture="environment" />
+            </div>
+
+            <div class="field">
+              <label for="foodQuickPreset">Food Profile / Sample Scan</label>
+              <select id="foodQuickPreset">
+                <option value="chicken_rice">Chicken & Rice Bowl</option>
+                <option value="eggs_oats">Eggs, Oats & Banana</option>
+                <option value="biryani_plate">Chicken Biryani Plate</option>
+                <option value="beef_steak">Beef Steak & Potatoes</option>
+                <option value="lentils_roti">Daal & Roti Meal</option>
+                <option value="whey_shake">Protein Shake & Fruit</option>
               </select>
             </div>
-            <div class="field">
-              <label for="splitFocusText">Day Focus</label>
-              <input type="text" id="splitFocusText" placeholder="e.g. Chest & Triceps" />
-            </div>
-          </div>
-          <button type="button" class="btn-soft" id="saveDayFocusBtn" style="margin-bottom:12px;">Save Day Focus</button>
 
-          <div class="row-2">
-            <div class="field">
-              <label for="splitExName">Exercise</label>
-              <input type="text" id="splitExName" placeholder="e.g. Flat Bench Press" />
+            <div class="scanner-stage">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <img id="foodPhotoPreview" alt="Scanned food preview" />
+              <div class="scanner-placeholder" id="scannerIdleMsg">
+                Camera start karein, photo upload karein, ya <strong>Scan Now</strong> daba kar food scan karein.
+              </div>
+              <div class="scan-laser" id="scanLaserLine"></div>
             </div>
-            <div class="field">
-              <label for="splitExSets">Sets x Reps</label>
-              <input type="text" id="splitExSets" placeholder="e.g. 4 x 10" />
+
+            <div class="scan-bar-wrap">
+              <div class="scan-bar-fill" id="scanProgressBar"></div>
+            </div>
+            <div class="kpi-sub" id="scanStatusText" style="margin-top:6px;">Scanner ready.</div>
+
+            <div class="info-box">
+              <div style="font-weight:800;color:#22d3ee;" id="scanResultName">Food Scan Result</div>
+              <div class="kpi-sub" id="scanResultDetails">Scan or select a meal to inspect nutrition breakdown.</div>
+              <div class="detail-grid">
+                <div class="mini-stat"><strong id="scanOutCal">0 kcal</strong><span>Calories</span></div>
+                <div class="mini-stat"><strong id="scanOutPro">0 g</strong><span>Protein</span></div>
+                <div class="mini-stat"><strong id="scanOutCarb">0 g</strong><span>Carbs</span></div>
+                <div class="mini-stat"><strong id="scanOutFat">0 g</strong><span>Fats</span></div>
+              </div>
             </div>
           </div>
-          <button type="button" class="btn-grad" id="addSplitExBtn">Add to Split</button>
-          <div class="list" id="splitWorkoutsList"></div>
+
+          <div>
+            <h3 style="margin-bottom:8px;">Save Scanned Meal to Account</h3>
+            <div class="row-grid">
+              <div class="field">
+                <label for="mFoodName">Food Name</label>
+                <input type="text" id="mFoodName" placeholder="e.g. Chicken & Rice" />
+              </div>
+              <div class="field">
+                <label for="mFoodCal">Calories (kcal)</label>
+                <input type="number" id="mFoodCal" min="0" placeholder="0" />
+              </div>
+            </div>
+            <div class="row-grid">
+              <div class="field">
+                <label for="mFoodPro">Protein (g)</label>
+                <input type="number" id="mFoodPro" min="0" step="0.1" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="mFoodCarb">Carbs (g)</label>
+                <input type="number" id="mFoodCarb" min="0" step="0.1" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="mFoodFat">Fats (g)</label>
+                <input type="number" id="mFoodFat" min="0" step="0.1" placeholder="0" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="mFoodNotes">Full Details (Serving, Macros & Notes)</label>
+              <input type="text" id="mFoodNotes" placeholder="Serving size, protein quality & meal notes" />
+            </div>
+            <button type="button" class="btn-grad" id="addMealEntryBtn">Save Meal to Account</button>
+
+            <div class="list" id="mealEntriesList"></div>
+          </div>
         </div>
+      </div>
 
-        <div class="box-inner">
-          <h4 style="margin-bottom:10px;">Muscle Power & Strength Log</h4>
-          <div class="row-3">
-            <div class="field">
-              <label for="strLiftName">Exercise Lift</label>
-              <input type="text" id="strLiftName" placeholder="e.g. Bench Press / Squat" />
+      <!-- TAB 3: DAYS SPLIT & MUSCLE POWER -->
+      <div class="panel" id="splitTab">
+        <div class="two-col">
+          <div>
+            <h3 style="margin-bottom:8px;">Days Split Workout Schedule</h3>
+            <div class="row-grid">
+              <div class="field">
+                <label for="splitDayPicker">Select Day</label>
+                <select id="splitDayPicker">
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="splitFocusText">Day Focus</label>
+                <input type="text" id="splitFocusText" placeholder="e.g. Chest & Triceps" />
+              </div>
             </div>
-            <div class="field">
-              <label for="strKg">Weight (kg)</label>
-              <input type="number" id="strKg" min="0" step="0.5" placeholder="0" />
+            <button type="button" class="btn-soft" id="saveDayFocusBtn" style="margin-bottom:12px;">Save Day Focus</button>
+
+            <div class="row-grid">
+              <div class="field">
+                <label for="splitExName">Exercise</label>
+                <input type="text" id="splitExName" placeholder="e.g. Bench Press" />
+              </div>
+              <div class="field">
+                <label for="splitExSets">Sets x Reps</label>
+                <input type="text" id="splitExSets" placeholder="e.g. 4 x 10" />
+              </div>
             </div>
-            <div class="field">
-              <label for="strReps">Reps</label>
-              <input type="number" id="strReps" min="1" placeholder="1" />
-            </div>
+            <button type="button" class="btn-grad" id="addSplitExBtn">Add to Split</button>
+
+            <div class="list" id="splitWorkoutsList"></div>
           </div>
-          <button type="button" class="btn-grad" id="addStrengthBtn">Log Strength Set</button>
-          <div class="list" id="strengthList"></div>
+
+          <div>
+            <h3 style="margin-bottom:8px;">Muscle Power & Strength Log</h3>
+            <div class="row-grid">
+              <div class="field">
+                <label for="strLiftName">Exercise Lift</label>
+                <input type="text" id="strLiftName" placeholder="e.g. Bench Press / Squat" />
+              </div>
+              <div class="field">
+                <label for="strKg">Weight (kg)</label>
+                <input type="number" id="strKg" min="0" step="0.5" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="strReps">Reps</label>
+                <input type="number" id="strReps" min="1" placeholder="1" />
+              </div>
+            </div>
+            <button type="button" class="btn-grad" id="addStrengthBtn">Log Strength Set</button>
+
+            <div class="list" id="strengthList"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -894,13 +974,11 @@
 
   <script>
     (function () {
-      var PREFIX = "quartz_user_profile_v5_";
-      var LAST_EMAIL_KEY = "quartz_last_google_email_v5";
+      var PREFIX = "quartz_user_profile_v4_";
+      var LAST_EMAIL_KEY = "quartz_last_google_email_v4";
       var currentEmail = "";
       var state = null;
       var camStream = null;
-      var sessionMediaUrl = "";
-      var sessionMediaIsVideo = false;
 
       function emptyAccountState(email, name, goal, focus) {
         return {
@@ -996,31 +1074,6 @@
         document.getElementById("appView").style.display = viewId === "appView" ? "block" : "none";
       }
 
-      function openSection(secId) {
-        var btns = document.querySelectorAll(".sec-btn");
-        var boxes = document.querySelectorAll(".section-box");
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].classList.toggle("active", btns[i].getAttribute("data-sec") === secId);
-        }
-        for (var j = 0; j < boxes.length; j++) {
-          boxes[j].classList.toggle("active", boxes[j].id === secId);
-        }
-      }
-
-      var secBtns = document.querySelectorAll(".sec-btn");
-      for (var sIdx = 0; sIdx < secBtns.length; sIdx++) {
-        secBtns[sIdx].addEventListener("click", function () {
-          openSection(this.getAttribute("data-sec"));
-        });
-      }
-
-      var jumpBtns = document.querySelectorAll("[data-jump]");
-      for (var jIdx = 0; jIdx < jumpBtns.length; jIdx++) {
-        jumpBtns[jIdx].addEventListener("click", function () {
-          openSection(this.getAttribute("data-jump"));
-        });
-      }
-
       document.getElementById("goRegisterBtn").addEventListener("click", function () {
         document.getElementById("authError").textContent = "";
         showView("authView");
@@ -1085,215 +1138,721 @@
         saveAccount();
       });
 
-      // Exercise & Muscle Guide (Bench / Mat / Standing Guidance + Real Media Upload)
-      var MUSCLE_GUIDES = {
+      // Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      for (var i = 0; i < tabBtns.length; i++) {
+        tabBtns[i].addEventListener("click", function () {
+          var target = this.getAttribute("data-target");
+          for (var j = 0; j < tabBtns.length; j++) tabBtns[j].classList.remove("active");
+          var panels = document.querySelectorAll(".panel");
+          for (var k = 0; k < panels.length; k++) panels[k].classList.remove("active");
+          this.classList.add("active");
+          document.getElementById(target).classList.add("active");
+        });
+      }
+
+      // Exercise Library with Real Gym Postures (Bench, Floor Mat, Standing, Machine)
+      var COACH_EXERCISES = {
         chest: {
-          shortMuscle: "Chest",
+          badge: "Active Muscle: Pectoralis Major (Chest)",
           items: [
             {
-              title: "Flat Barbell / Dumbbell Bench Press",
-              posture: "Lying Flat on Bench",
-              summary: "Flat bench par peeth aur shoulder blades set kar ke chest se weight press kiya jata hai.",
+              title: "Flat Barbell Bench Press",
+              motion: "bench_press",
+              posture: "Posture: Lying Flat on Gym Bench",
+              summary: "Athlete flat bench par leta hua barbell ko mid-chest se upar press karta hai.",
               steps: [
-                "Bench par peeth aur shoulder blades firmly set karein; feet floor par planted rakhein.",
-                "Weight controlled speed se mid-chest tak neeche layein.",
-                "Chest squeeze karte hue weight upar press karein."
+                "Flat bench par peeth aur shoulder blades firmly set karein, feet floor par flat rakhein.",
+                "Barbell ko controlled speed se lower-mid chest tak neeche layein.",
+                "Pecs ko squeeze karte hue bar ko seedha upar press karein."
               ]
             },
             {
               title: "Incline Dumbbell Bench Press",
-              posture: "Lying on Incline Bench",
-              summary: "Incline bench par let kar upper chest aur front shoulder ko target karta hai.",
+              motion: "incline_press",
+              posture: "Posture: Lying on 30° Incline Bench",
+              summary: "Incline bench par let kar upper chest shelf aur front delts ko target karein.",
               steps: [
-                "Incline bench par back support le kar dumbbells upar press karein.",
-                "Elbows ko 45-degree angle ke qareeb rakhein."
+                "30-degree incline bench par back support le kar dumbbells upar press karein.",
+                "Elbows ko 45-degree angle par rakhein taake shoulders safe rahein."
               ]
             }
           ]
         },
         back: {
-          shortMuscle: "Back",
+          badge: "Active Muscle: Latissimus Dorsi & Upper Back",
           items: [
             {
               title: "Cable Lat Pulldown",
-              posture: "Seated Pull Station",
-              summary: "Lat pulldown seat par baith kar bar ko upper chest tak pull kiya jata hai.",
+              motion: "lat_pulldown",
+              posture: "Posture: Seated at Lat Pulldown Station",
+              summary: "Seated machine par bar ko upper chest tak pull kar ke wide V-taper back banayein.",
               steps: [
-                "Thigh pad ke neeche legs lock rakhein aur chest halka upar rakhein.",
-                "Elbows ko ribs ki taraf kheenchein aur lats squeeze karein."
+                "Thigh pads ke neeche legs lock kar ke chest thoda upar rakhein.",
+                "Elbows ko neeche ribs ki taraf kheenchein aur lats squeeze karein."
               ]
             },
             {
               title: "Bent-Over Barbell Row",
-              posture: "Hinged Standing Row",
-              summary: "Hips peeche push kar ke spine straight rakhein aur bar ko waist/lower chest par pull karein.",
+              motion: "bent_row",
+              posture: "Posture: Hinged Torso Standing Row",
+              summary: "Peeth ko flat rakh kar barbell ko lower ribs/waist ki taraf row karein.",
               steps: [
-                "Peeth seedhi rakhein aur knees mein halka bend rakhein.",
-                "Elbows peeche le ja kar mid-back squeeze karein."
+                "Hips peeche push karein aur spine bilkul straight rakhein.",
+                "Elbows ko peeche pull kar ke mid-back ko 1 second squeeze karein."
               ]
             }
           ]
         },
         shoulders: {
-          shortMuscle: "Shoulders",
+          badge: "Active Muscle: Anterior & Lateral Deltoids",
           items: [
             {
-              title: "Overhead Shoulder Press",
-              posture: "Standing / Seated Press",
-              summary: "Deltoids aur overhead power ke liye controlled vertical press.",
+              title: "Standing Dumbbell Overhead Press",
+              motion: "shoulder_press",
+              posture: "Posture: Standing Upright Press",
+              summary: "Deltoids aur overhead stability ke liye strict vertical dumbbell press.",
               steps: [
-                "Core tight rakhein taake lower back arch na ho.",
-                "Dumbbells ya bar ko shoulder se upar press karein."
+                "Core aur glutes tight rakhein taake lower back arch na ho.",
+                "Dumbbells ko shoulder level se seedha overhead press karein."
               ]
             },
             {
-              title: "Side Lateral Raises",
-              posture: "Standing Side Raise",
-              summary: "Side delts ko isolate karne ke liye dumbbells sides se uthaye jate hain.",
+              title: "Dumbbell Lateral Raises",
+              motion: "lateral_raise",
+              posture: "Posture: Standing Side Delt Raise",
+              summary: "Side deltoids ko isolate kar ke shoulder width badhata hai.",
               steps: [
-                "Elbows mein halka bend rakh kar shoulder height tak uthayein.",
-                "Slowly neeche layein bina momentum ke."
+                "Elbows mein halka bend rakh kar dumbbells ko shoulder height tak uthayein.",
+                "Slowly neeche layein bina body swing kiye."
               ]
             }
           ]
         },
         biceps: {
-          shortMuscle: "Biceps",
+          badge: "Active Muscle: Biceps Brachii",
           items: [
             {
-              title: "Standing Bicep Curl",
-              posture: "Standing Arm Curl",
-              summary: "Elbows ko body ke saath rakh kar bicep ko peak contraction tak curl karein.",
+              title: "Standing Barbell / Dumbbell Curl",
+              motion: "bicep_curl",
+              posture: "Posture: Standing Strict Arm Curl",
+              summary: "Biceps peak aur thickness ke liye strict elbow-locked curl.",
               steps: [
-                "Elbows ko aage-peeche mat hilayein.",
-                "Top par bicep squeeze kar ke slowly neeche layein."
+                "Upper arms ko torso ke saath pinned rakhein.",
+                "Forearms curl kar ke top par bicep ko hard squeeze karein."
               ]
             }
           ]
         },
         triceps: {
-          shortMuscle: "Triceps",
+          badge: "Active Muscle: Triceps Brachii",
           items: [
             {
-              title: "Lying Tricep Skullcrusher",
-              posture: "Lying on Flat Bench",
-              summary: "Bench par let kar elbows fixed rakhte hue tricep extension ki jati hai.",
+              title: "Lying Skullcrusher (Bench Tricep Extension)",
+              motion: "lying_tricep",
+              posture: "Posture: Lying on Flat Gym Bench",
+              summary: "Flat bench par let kar triceps ke long aur lateral heads ko stretch & extend karein.",
               steps: [
-                "Bench par let kar upper arms ko stable rakhein.",
-                "Forearms ko lower kar ke tricep se wapas extend karein."
+                "Flat bench par let kar upper arms ko vertical fix rakhein.",
+                "Sirf elbows bend kar ke weight forehead ke paas layein aur upar lock karein."
               ]
             }
           ]
         },
         legs: {
-          shortMuscle: "Legs",
+          badge: "Active Muscle: Quadriceps, Hamstrings & Glutes",
           items: [
             {
               title: "Barbell Back Squat",
-              posture: "Standing Squat",
-              summary: "Quads, glutes aur hamstrings ke liye full lower-body compound movement.",
+              motion: "squat",
+              posture: "Posture: Standing Barbell Squat",
+              summary: "Quads, glutes aur core ke liye sab se powerful lower-body lift.",
               steps: [
-                "Chest upright rakhein aur hips peeche/neeche bithayein.",
-                "Heels se push kar ke wapas khade hon."
+                "Bar upper traps par set karein, chest proud rakhein.",
+                "Hips peeche aur neeche bithayein, phir heels se drive kar ke khade hon."
               ]
             },
             {
-              title: "Walking / Stationary Lunges",
-              posture: "Split-Stance Lunge",
-              summary: "Quads aur glutes ke liye single-leg controlled lunge.",
+              title: "Forward Walking Lunges",
+              motion: "lunge",
+              posture: "Posture: Split-Stance Lunge",
+              summary: "Quads aur glutes ki symmetry aur balance ko strong banata hai.",
               steps: [
-                "Ek qadam aage rakh kar knees bend karein.",
-                "Front heel se push kar ke wapas aayein."
+                "Ek qadam aage rakh kar dono knees ko 90° tak lower karein.",
+                "Front heel se push kar ke start stance par wapas aayein."
               ]
             }
           ]
         },
         abs: {
-          shortMuscle: "Abs & Core",
+          badge: "Active Muscle: Rectus Abdominis (6-Pack Core)",
           items: [
             {
-              title: "Floor Mat Crunch",
-              posture: "Lying on Mat",
-              summary: "Mat par peeth ke bal let kar abs ko curl aur squeeze kiya jata hai.",
+              title: "Floor Mat Ab Crunch",
+              motion: "floor_crunch",
+              posture: "Posture: Lying on Exercise Mat",
+              summary: "Gym mat par let kar upper aur mid-abs ko direct contraction dein.",
               steps: [
-                "Mat par letein, knees bent aur feet zameen par rakhein.",
-                "Saans bahar nikalte hue shoulders mat se upar curl karein."
+                "Mat par peeth ke bal letein, knees bent aur feet floor par rakhein.",
+                "Saans bahar nikalte hue shoulders ko mat se upar curl karein aur abs squeeze karein."
               ]
             },
             {
               title: "Lying Floor Leg Raises",
-              posture: "Lying Flat on Mat",
-              summary: "Mat par let kar lower abs aur core stability ke liye leg raises.",
+              motion: "floor_leg_raise",
+              posture: "Posture: Lying Flat on Exercise Mat",
+              summary: "Mat par let kar lower abs aur hip flexors ko target karein.",
               steps: [
-                "Lower back ko mat ke saath flat rakhein.",
-                "Legs ko controlled tareeqe se upar uthayein aur neeche layein."
+                "Lower back ko mat ke saath press rakhein, hands sides par.",
+                "Seedhi legs ko 90° tak uthayein aur slowly neeche layein."
               ]
             }
           ]
         }
       };
 
-      function syncExerciseList() {
-        var gKey = document.getElementById("muscleGroupSelect").value;
-        var gObj = MUSCLE_GUIDES[gKey] || MUSCLE_GUIDES.chest;
-        var sel = document.getElementById("muscleExerciseSelect");
-        var opts = "";
-        for (var i = 0; i < gObj.items.length; i++) {
-          opts += '<option value="' + i + '">' + gObj.items[i].title + '</option>';
+      var ALL_EXERCISES_PLAYLIST = [];
+      Object.keys(COACH_EXERCISES).forEach(function (gKey) {
+        var list = COACH_EXERCISES[gKey].items;
+        for (var idx = 0; idx < list.length; idx++) {
+          ALL_EXERCISES_PLAYLIST.push({ group: gKey, index: idx });
         }
-        sel.innerHTML = opts;
-        sel.value = "0";
-        renderExerciseGuide();
+      });
+
+      var aiPlaying = true;
+      var aiPhase = 0;
+      var aiReps = 0;
+      var aiHalfDone = false;
+      var autoTourActive = false;
+      var tourPointer = 0;
+
+      function syncExerciseDropdown(keepIndex) {
+        var gKey = document.getElementById("muscleGroupSelect").value;
+        var gObj = COACH_EXERCISES[gKey] || COACH_EXERCISES.chest;
+        var exSel = document.getElementById("muscleExerciseSelect");
+        var html = "";
+        for (var i = 0; i < gObj.items.length; i++) {
+          html += '<option value="' + i + '">' + gObj.items[i].title + '</option>';
+        }
+        exSel.innerHTML = html;
+        exSel.value = typeof keepIndex === "number" ? String(keepIndex) : "0";
+        updateCoachGuideText();
       }
 
-      function renderExerciseGuide() {
+      function getActiveExerciseObj() {
         var gKey = document.getElementById("muscleGroupSelect").value;
-        var gObj = MUSCLE_GUIDES[gKey] || MUSCLE_GUIDES.chest;
+        var gObj = COACH_EXERCISES[gKey] || COACH_EXERCISES.chest;
         var idx = Number(document.getElementById("muscleExerciseSelect").value) || 0;
-        var item = gObj.items[idx] || gObj.items[0];
+        return {
+          groupKey: gKey,
+          groupObj: gObj,
+          exIndex: idx,
+          exercise: gObj.items[idx] || gObj.items[0]
+        };
+      }
 
-        document.getElementById("exTitleText").textContent = item.title;
-        document.getElementById("exPostureText").textContent = item.posture;
-        document.getElementById("exSummaryText").textContent = item.summary;
+      function updateCoachGuideText() {
+        var active = getActiveExerciseObj();
+        document.getElementById("aiExTitle").textContent = active.exercise.title;
+        document.getElementById("aiExSummary").textContent = active.exercise.summary;
+        document.getElementById("aiMuscleBadge").textContent = active.groupObj.badge;
+        document.getElementById("aiPostureBadge").textContent = active.exercise.posture;
+        document.getElementById("kpiActiveMuscle").textContent = active.groupObj.badge.replace("Active Muscle: ", "");
 
         var stepsHtml = "";
-        for (var s = 0; s < item.steps.length; s++) {
-          stepsHtml += "<li>" + item.steps[s] + "</li>";
+        for (var s = 0; s < active.exercise.steps.length; s++) {
+          stepsHtml += "<li>" + active.exercise.steps[s] + "</li>";
         }
-        document.getElementById("exStepsList").innerHTML = stepsHtml;
-
-        document.getElementById("ovMuscle").textContent = gObj.shortMuscle;
-        document.getElementById("ovPosture").textContent = item.posture;
+        document.getElementById("aiExSteps").innerHTML = stepsHtml;
       }
 
-      document.getElementById("muscleGroupSelect").addEventListener("change", syncExerciseList);
-      document.getElementById("muscleExerciseSelect").addEventListener("change", renderExerciseGuide);
-
-      document.getElementById("realExMediaInput").addEventListener("change", function (e) {
-        var file = e.target.files && e.target.files[0];
-        if (!file) return;
-        var vid = document.getElementById("realExVideo");
-        var img = document.getElementById("realExPhoto");
-        var ph = document.getElementById("realExPlaceholder");
-
-        if (sessionMediaUrl) {
-          try { URL.revokeObjectURL(sessionMediaUrl); } catch (err) {}
+      function setTourState(enabled) {
+        autoTourActive = enabled;
+        var btn = document.getElementById("allExercisesTourBtn");
+        var banner = document.getElementById("tourStatusBanner");
+        if (enabled) {
+          btn.classList.add("active-tour");
+          btn.textContent = "Stop All-Exercises Auto-Demo";
+          banner.style.display = "inline-block";
+          aiPlaying = true;
+          document.getElementById("aiToggleBtn").textContent = "Pause";
+          loadTourStep(tourPointer);
+        } else {
+          btn.classList.remove("active-tour");
+          btn.textContent = "Watch All Exercises (Auto-Demo All Muscles)";
+          banner.style.display = "none";
         }
-        sessionMediaUrl = URL.createObjectURL(file);
-        sessionMediaIsVideo = !!(file.type && file.type.indexOf("video") === 0);
-        ph.style.display = "none";
+      }
 
-        if (sessionMediaIsVideo) {
+      function loadTourStep(ptr) {
+        var entry = ALL_EXERCISES_PLAYLIST[ptr % ALL_EXERCISES_PLAYLIST.length];
+        document.getElementById("muscleGroupSelect").value = entry.group;
+        syncExerciseDropdown(entry.index);
+        aiReps = 0;
+        aiHalfDone = false;
+        document.getElementById("aiRepCounter").textContent = "0 / 3 Reps";
+        document.getElementById("tourStatusBanner").textContent =
+          "All-Exercises Demo: " + ((ptr % ALL_EXERCISES_PLAYLIST.length) + 1) + " / " + ALL_EXERCISES_PLAYLIST.length;
+      }
+
+      document.getElementById("allExercisesTourBtn").addEventListener("click", function () {
+        tourPointer = 0;
+        setTourState(!autoTourActive);
+      });
+
+      document.getElementById("muscleGroupSelect").addEventListener("change", function () {
+        if (autoTourActive) setTourState(false);
+        aiReps = 0;
+        document.getElementById("aiRepCounter").textContent = "0 Reps";
+        syncExerciseDropdown(0);
+      });
+
+      document.getElementById("muscleExerciseSelect").addEventListener("change", function () {
+        if (autoTourActive) setTourState(false);
+        aiReps = 0;
+        document.getElementById("aiRepCounter").textContent = "0 Reps";
+        updateCoachGuideText();
+      });
+
+      document.getElementById("aiToggleBtn").addEventListener("click", function () {
+        aiPlaying = !aiPlaying;
+        this.textContent = aiPlaying ? "Pause" : "Play";
+        document.getElementById("kpiCoachState").textContent = aiPlaying ? "Bench & Muscle Pro" : "Demo Paused";
+      });
+
+      document.getElementById("aiResetRepBtn").addEventListener("click", function () {
+        aiReps = 0;
+        document.getElementById("aiRepCounter").textContent = autoTourActive ? "0 / 3 Reps" : "0 Reps";
+      });
+
+      // Custom video/GIF uploader for exercise
+      document.getElementById("customClipInput").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        var box = document.getElementById("customMediaBox");
+        var vid = document.getElementById("customExVideo");
+        var img = document.getElementById("customExImg");
+        box.style.display = "block";
+        var url = URL.createObjectURL(f);
+        if (f.type && f.type.indexOf("video") === 0) {
           img.style.display = "none";
-          vid.src = sessionMediaUrl;
+          vid.src = url;
           vid.style.display = "block";
           vid.play();
         } else {
           vid.style.display = "none";
-          img.src = sessionMediaUrl;
+          img.src = url;
           img.style.display = "block";
         }
       });
+
+      // Helper to draw shaded anatomical limb capsule with muscle bulge
+      function drawMuscularLimb(ctx, x1, y1, x2, y2, thickness, baseColor, highlightColor, isActive) {
+        var dx = x2 - x1;
+        var dy = y2 - y1;
+        var len = Math.hypot(dx, dy) || 1;
+        var ang = Math.atan2(dy, dx);
+
+        ctx.save();
+        ctx.translate(x1, y1);
+        ctx.rotate(ang);
+
+        var grad = ctx.createLinearGradient(0, -thickness, 0, thickness);
+        if (isActive) {
+          grad.addColorStop(0, highlightColor);
+          grad.addColorStop(0.5, "#f97316");
+          grad.addColorStop(1, "#7c2d12");
+        } else {
+          grad.addColorStop(0, "#f1c29b");
+          grad.addColorStop(0.55, baseColor);
+          grad.addColorStop(1, "#8d5524");
+        }
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -thickness * 0.48);
+        ctx.quadraticCurveTo(len * 0.45, -thickness * 0.85, len, -thickness * 0.42);
+        ctx.arc(len, 0, thickness * 0.42, -Math.PI / 2, Math.PI / 2);
+        ctx.quadraticCurveTo(len * 0.45, thickness * 0.72, 0, thickness * 0.48);
+        ctx.arc(0, 0, thickness * 0.48, Math.PI / 2, -Math.PI / 2);
+        ctx.closePath();
+        ctx.fill();
+
+        if (isActive) {
+          ctx.strokeStyle = "rgba(254, 240, 138, 0.75)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw realistic shaded male athlete in Bench, Floor Mat, Seated & Standing postures
+      setInterval(function () {
+        var canvas = document.getElementById("aiManCanvas");
+        if (!canvas || !canvas.getContext) return;
+        var ctx = canvas.getContext("2d");
+        var active = getActiveExerciseObj();
+        var motion = active.exercise.motion;
+        var speed = Number(document.getElementById("aiTempoSelect").value) || 0.075;
+
+        var t = (Math.sin(aiPhase) + 1) / 2; // 0 to 1
+        if (t > 0.86) aiHalfDone = true;
+        if (aiHalfDone && t < 0.14) {
+          aiReps += 1;
+          aiHalfDone = false;
+          if (autoTourActive) {
+            document.getElementById("aiRepCounter").textContent = aiReps + " / 3 Reps";
+            if (aiReps >= 3) {
+              tourPointer = (tourPointer + 1) % ALL_EXERCISES_PLAYLIST.length;
+              loadTourStep(tourPointer);
+            }
+          } else {
+            document.getElementById("aiRepCounter").textContent = aiReps + (aiReps === 1 ? " Rep" : " Reps");
+          }
+        }
+
+        var phaseMsg = document.getElementById("aiLivePhaseText");
+        if (phaseMsg) {
+          phaseMsg.textContent = t > 0.5
+            ? "Concentric Phase — Target muscle contracting under load"
+            : "Eccentric Phase — Controlled lowering & full stretch";
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Gym floor line
+        ctx.fillStyle = "#0b111e";
+        ctx.fillRect(0, 268, canvas.width, 42);
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(16, 268);
+        ctx.lineTo(canvas.width - 16, 268);
+        ctx.stroke();
+
+        // 1. BENCH EXERCISES (Athlete LYING on Gym Bench)
+        if (motion === "bench_press" || motion === "incline_press" || motion === "lying_tricep") {
+          var isIncline = motion === "incline_press";
+          // Gym Bench Frame & Padded Cushion
+          ctx.fillStyle = "#334155";
+          ctx.fillRect(115, 224, 14, 44);
+          ctx.fillRect(280, 224, 14, 44);
+          ctx.fillRect(95, 262, 54, 6);
+          ctx.fillRect(260, 262, 54, 6);
+
+          ctx.save();
+          if (isIncline) {
+            ctx.translate(225, 216);
+            ctx.rotate(-0.34);
+            ctx.translate(-225, -216);
+          }
+          // Bench leather pad
+          ctx.fillStyle = "#1e293b";
+          ctx.strokeStyle = "#475569";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(92, 206, 215, 18, 7);
+          ctx.fill();
+          ctx.stroke();
+
+          // Athlete lying horizontally on bench (Head left at x=106, Hips at x=255)
+          var headX = 104, headY = 191;
+          var shX = 142, shY = 195;
+          var hipX = 248, hipY = 198;
+
+          // Head & hair
+          ctx.fillStyle = "#e0a980";
+          ctx.beginPath();
+          ctx.arc(headX, headY, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#1e1b18";
+          ctx.beginPath();
+          ctx.arc(headX - 3, headY - 2, 16, Math.PI * 0.7, Math.PI * 1.65);
+          ctx.fill();
+
+          // Muscular Torso & Pecs (lying profile)
+          var chestGrad = ctx.createLinearGradient(shX, shY - 24, hipX, hipY + 8);
+          chestGrad.addColorStop(0, motion !== "lying_tricep" ? "#f43f5e" : "#e0a980");
+          chestGrad.addColorStop(0.55, "#d99b6c");
+          chestGrad.addColorStop(1, "#1e293b");
+          ctx.fillStyle = chestGrad;
+          ctx.beginPath();
+          ctx.moveTo(shX - 10, shY + 10);
+          ctx.quadraticCurveTo(shX + 26, shY - 28, shX + 58, shY - 14);
+          ctx.lineTo(hipX, hipY - 6);
+          ctx.lineTo(hipX, hipY + 10);
+          ctx.closePath();
+          ctx.fill();
+
+          // Gym shorts
+          ctx.fillStyle = "#1d4ed8";
+          ctx.beginPath();
+          ctx.roundRect(hipX - 4, hipY - 8, 44, 20, 6);
+          ctx.fill();
+
+          // Legs bent off bench with feet planted on floor
+          drawMuscularLimb(ctx, hipX + 34, hipY + 2, hipX + 76, hipY + 10, 18, "#d99b6c", "#10b981", false);
+          drawMuscularLimb(ctx, hipX + 76, hipY + 10, hipX + 82, 258, 14, "#c68658", "#10b981", false);
+
+          // Shoes on floor
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.ellipse(hipX + 90, 262, 14, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Arms pressing barbell/dumbbells upward from chest (or skullcrusher extension)
+          var elbowX = shX + 6;
+          var elbowY = shY - 12 - t * 24;
+          var handX = shX + 12;
+          var handY = shY - 38 - t * 48;
+
+          if (motion === "lying_tricep") {
+            elbowX = shX - 4;
+            elbowY = shY - 34;
+            handX = elbowX - 24 + t * 28;
+            handY = elbowY + 16 - t * 48;
+          }
+
+          drawMuscularLimb(ctx, shX, shY - 6, elbowX, elbowY, 15, "#e0a980", "#f43f5e", motion === "lying_tricep");
+          drawMuscularLimb(ctx, elbowX, elbowY, handX, handY, 12, "#d99b6c", "#22d3ee", motion === "lying_tricep");
+
+          // Barbell / Dumbbell Plates in hands
+          ctx.fillStyle = "#94a3b8";
+          ctx.beginPath();
+          ctx.arc(handX, handY, 16, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(handX, handY, 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+          if (aiPlaying) aiPhase += speed;
+          return;
+        }
+
+        // 2. FLOOR MAT ABS EXERCISES (Athlete LYING on Exercise Mat)
+        if (motion === "floor_crunch" || motion === "floor_leg_raise") {
+          // Exercise Mat
+          ctx.fillStyle = "#1e293b";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(68, 254, 304, 12, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          var hipX = 228, hipY = 244;
+          var crunchAngle = motion === "floor_crunch" ? (-0.12 - t * 0.52) : -0.06;
+          var torsoLen = 88;
+          var shX = hipX - Math.cos(crunchAngle) * torsoLen;
+          var shY = hipY + Math.sin(crunchAngle) * torsoLen;
+          var headX = shX - Math.cos(crunchAngle) * 28;
+          var headY = shY + Math.sin(crunchAngle) * 28;
+
+          // Torso with glowing 6-pack abs
+          drawMuscularLimb(ctx, hipX, hipY, shX, shY, 24, "#e0a980", "#f59e0b", true);
+
+          // Head
+          ctx.fillStyle = "#e0a980";
+          ctx.beginPath();
+          ctx.arc(headX, headY, 15, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#1e1b18";
+          ctx.beginPath();
+          ctx.arc(headX - 2, headY - 3, 15, Math.PI * 0.8, Math.PI * 1.8);
+          ctx.fill();
+
+          // Arms behind head for crunch or beside hips for leg raise
+          if (motion === "floor_crunch") {
+            drawMuscularLimb(ctx, shX, shY - 4, headX + 4, headY - 16, 11, "#d99b6c", "#f59e0b", false);
+          } else {
+            drawMuscularLimb(ctx, shX + 10, shY + 4, hipX - 8, hipY + 4, 11, "#d99b6c", "#f59e0b", false);
+          }
+
+          // Shorts
+          ctx.fillStyle = "#1d4ed8";
+          ctx.beginPath();
+          ctx.roundRect(hipX - 10, hipY - 12, 36, 20, 6);
+          ctx.fill();
+
+          // Legs: bent for crunch OR raising up 90 deg for leg raise
+          if (motion === "floor_crunch") {
+            drawMuscularLimb(ctx, hipX + 18, hipY, hipX + 68, 198, 17, "#d99b6c", "#10b981", false);
+            drawMuscularLimb(ctx, hipX + 68, 198, hipX + 104, 248, 13, "#c68658", "#10b981", false);
+          } else {
+            var legAngle = -0.08 - t * 1.25;
+            var kneeX = hipX + Math.cos(legAngle) * 58;
+            var kneeY = hipY + Math.sin(legAngle) * 58;
+            var footX = kneeX + Math.cos(legAngle) * 54;
+            var footY = kneeY + Math.sin(legAngle) * 54;
+            drawMuscularLimb(ctx, hipX + 14, hipY, kneeX, kneeY, 17, "#d99b6c", "#f59e0b", true);
+            drawMuscularLimb(ctx, kneeX, kneeY, footX, footY, 13, "#c68658", "#f59e0b", true);
+          }
+
+          if (aiPlaying) aiPhase += speed;
+          return;
+        }
+
+        // 3. STANDING & SEATED GYM EXERCISES (Front/3-4 Athletic View with Shaded Muscles)
+        var cx = 220;
+        var squatDrop = (motion === "squat" || motion === "lunge") ? t * 38 : 0;
+        var hipY = 160 + squatDrop;
+        var shY = 82 + squatDrop;
+        var headY = 46 + squatDrop;
+
+        // Seated bench/machine if lat_pulldown
+        if (motion === "lat_pulldown") {
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(cx - 42, hipY + 12, 84, 14);
+          ctx.fillStyle = "#334155";
+          ctx.fillRect(cx - 8, hipY + 26, 16, 82);
+          // Overhead cable bar
+          var barY = 22 + t * 52;
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(cx, 0);
+          ctx.lineTo(cx, barY);
+          ctx.moveTo(cx - 72, barY);
+          ctx.lineTo(cx + 72, barY);
+          ctx.stroke();
+        }
+
+        // Legs (Quads & Calves)
+        var isLegActive = (motion === "squat" || motion === "lunge");
+        var kneeSpread = motion === "squat" ? 34 + t * 14 : 22;
+        var kneeY = hipY + (isLegActive ? 32 : 52);
+        var ankleY = 260;
+
+        drawMuscularLimb(ctx, cx - 16, hipY + 6, cx - kneeSpread, kneeY, 19, "#d99b6c", "#10b981", isLegActive);
+        drawMuscularLimb(ctx, cx - kneeSpread, kneeY, cx - 20, ankleY, 14, "#c68658", "#10b981", isLegActive);
+        drawMuscularLimb(ctx, cx + 16, hipY + 6, cx + kneeSpread, kneeY, 19, "#d99b6c", "#10b981", isLegActive);
+        drawMuscularLimb(ctx, cx + kneeSpread, kneeY, cx + 20, ankleY, 14, "#c68658", "#10b981", isLegActive);
+
+        // Shoes
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.ellipse(cx - 24, ankleY + 4, 14, 6, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx + 24, ankleY + 4, 14, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Athletic Shorts
+        ctx.fillStyle = "#1d4ed8";
+        ctx.beginPath();
+        ctx.roundRect(cx - 28, hipY - 6, 56, 26, 8);
+        ctx.fill();
+
+        // Muscular V-Taper Torso (Pecs + 6-Pack Abs + Lats)
+        var isTorsoActive = (motion === "lat_pulldown" || motion === "bent_row");
+        var torsoGrad = ctx.createLinearGradient(cx - 44, shY, cx + 44, hipY);
+        if (isTorsoActive) {
+          torsoGrad.addColorStop(0, "#f43f5e");
+          torsoGrad.addColorStop(0.5, "#fb7185");
+          torsoGrad.addColorStop(1, "#9f1239");
+        } else {
+          torsoGrad.addColorStop(0, "#f1c29b");
+          torsoGrad.addColorStop(0.5, "#d99b6c");
+          torsoGrad.addColorStop(1, "#9a6338");
+        }
+
+        ctx.fillStyle = torsoGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - 44, shY);
+        ctx.lineTo(cx + 44, shY);
+        ctx.lineTo(cx + 24, hipY);
+        ctx.lineTo(cx - 24, hipY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Chest pec line & 6-pack abs shading
+        ctx.strokeStyle = "rgba(80, 40, 15, 0.45)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, shY + 6);
+        ctx.lineTo(cx, hipY - 8);
+        ctx.moveTo(cx - 32, shY + 26);
+        ctx.quadraticCurveTo(cx - 14, shY + 32, cx, shY + 25);
+        ctx.quadraticCurveTo(cx + 14, shY + 32, cx + 32, shY + 26);
+        ctx.stroke();
+
+        // Head & Hair
+        ctx.fillStyle = "#e0a980";
+        ctx.beginPath();
+        ctx.arc(cx, headY, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#1e1b18";
+        ctx.beginPath();
+        ctx.arc(cx, headY - 4, 16, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.fill();
+
+        // Arms & Dumbbells/Barbell
+        var lShX = cx - 44, rShX = cx + 44;
+        var lElX = lShX - 12, lElY = shY + 42;
+        var rElX = rShX + 12, rElY = shY + 42;
+        var lHnX = lElX, lHnY = lElY + 38;
+        var rHnX = rElX, rHnY = rElY + 38;
+
+        if (motion === "bicep_curl") {
+          lHnY = lElY + 38 - t * 52;
+          rHnY = rElY + 38 - t * 52;
+          lHnX = lElX + 10;
+          rHnX = rElX - 10;
+        } else if (motion === "shoulder_press") {
+          lElY = shY + 12 - t * 32;
+          rElY = shY + 12 - t * 32;
+          lHnY = shY - 14 - t * 44;
+          rHnY = shY - 14 - t * 44;
+        } else if (motion === "lateral_raise") {
+          lElX = lShX - 14 - t * 28;
+          rElX = rShX + 14 + t * 28;
+          lElY = shY + 34 - t * 34;
+          rElY = shY + 34 - t * 34;
+          lHnX = lElX - 10 - t * 28;
+          rHnX = rElX + 10 + t * 28;
+          lHnY = lElY + 28 - t * 28;
+          rHnY = rElY + 28 - t * 28;
+        } else if (motion === "lat_pulldown") {
+          var barPullY = 22 + t * 52;
+          lHnX = cx - 64;
+          rHnX = cx + 64;
+          lHnY = barPullY;
+          rHnY = barPullY;
+          lElX = cx - 62;
+          rElX = cx + 62;
+          lElY = (shY + barPullY) / 2 + 12;
+          rElY = (shY + barPullY) / 2 + 12;
+        } else if (motion === "bent_row") {
+          lElX = lShX - 16 - t * 14;
+          rElX = rShX + 16 + t * 14;
+          lElY = shY + 26 - t * 18;
+          rElY = shY + 26 - t * 18;
+          lHnY = lElY + 24;
+          rHnY = rElY + 24;
+        }
+
+        var isArmActive = (
+          motion === "bicep_curl" ||
+          motion === "shoulder_press" ||
+          motion === "lateral_raise"
+        );
+
+        drawMuscularLimb(ctx, lShX, shY + 6, lElX, lElY, 15, "#e0a980", "#22d3ee", isArmActive);
+        drawMuscularLimb(ctx, lElX, lElY, lHnX, lHnY, 12, "#d99b6c", "#22d3ee", isArmActive);
+        drawMuscularLimb(ctx, rShX, shY + 6, rElX, rElY, 15, "#e0a980", "#22d3ee", isArmActive);
+        drawMuscularLimb(ctx, rElX, rElY, rHnX, rHnY, 12, "#d99b6c", "#22d3ee", isArmActive);
+
+        // Dumbbells in hands for curl/press/raise
+        if (motion === "bicep_curl" || motion === "shoulder_press" || motion === "lateral_raise") {
+          ctx.fillStyle = "#94a3b8";
+          ctx.fillRect(lHnX - 12, lHnY - 5, 24, 10);
+          ctx.fillRect(rHnX - 12, rHnY - 5, 24, 10);
+        }
+
+        if (aiPlaying) {
+          aiPhase += speed;
+        }
+      }, 30);
 
       // Food Scanner + Calorie & Protein Breakdown
       var SCAN_CATALOG = {
@@ -1358,14 +1917,14 @@
         return SCAN_CATALOG.chicken_rice;
       }
 
-      function runScanAnimation(labelHint) {
+      function runScanAnimation(labelHint, callback) {
         var laser = document.getElementById("scanLaserLine");
         var bar = document.getElementById("scanProgressBar");
         var status = document.getElementById("scanStatusText");
 
         laser.classList.add("active");
         bar.style.width = "10%";
-        status.textContent = "Scanning food meal, calories & protein...";
+        status.textContent = "Scanning food texture, portion & nutrition...";
 
         var pct = 10;
         var timer = setInterval(function () {
@@ -1390,6 +1949,7 @@
             document.getElementById("mFoodNotes").value = matched.details;
 
             status.textContent = "Scan complete: " + matched.cal + " kcal • " + matched.pro + "g protein.";
+            if (typeof callback === "function") callback(matched);
           }
         }, 220);
       }
@@ -1400,7 +1960,7 @@
         var idle = document.getElementById("scannerIdleMsg");
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          document.getElementById("scanStatusText").textContent = "Camera not available here — upload a photo or click Scan Now.";
+          document.getElementById("scanStatusText").textContent = "Camera API not available here — use Upload Image or Scan Now.";
           return;
         }
 
@@ -1414,7 +1974,7 @@
             document.getElementById("scanStatusText").textContent = "Camera live — point at food and press Scan Now.";
           })
           .catch(function () {
-            document.getElementById("scanStatusText").textContent = "Camera permission unavailable — upload a photo or click Scan Now.";
+            document.getElementById("scanStatusText").textContent = "Camera permission denied or unavailable — upload a photo or click Scan Now.";
           });
       });
 
@@ -1424,11 +1984,11 @@
         var idle = document.getElementById("scannerIdleMsg");
 
         if (video.style.display === "block" && video.videoWidth) {
-          var snap = document.createElement("canvas");
-          snap.width = video.videoWidth;
-          snap.height = video.videoHeight;
-          snap.getContext("2d").drawImage(video, 0, 0);
-          preview.src = snap.toDataURL("image/jpeg");
+          var snapCanvas = document.createElement("canvas");
+          snapCanvas.width = video.videoWidth;
+          snapCanvas.height = video.videoHeight;
+          snapCanvas.getContext("2d").drawImage(video, 0, 0);
+          preview.src = snapCanvas.toDataURL("image/jpeg");
           preview.style.display = "block";
           video.style.display = "none";
           if (camStream && camStream.getTracks) {
@@ -1444,16 +2004,20 @@
       document.getElementById("foodPhotoUpload").addEventListener("change", function (e) {
         var file = e.target.files && e.target.files[0];
         if (!file) return;
-        document.getElementById("cameraVideo").style.display = "none";
-        document.getElementById("scannerIdleMsg").style.display = "none";
+        var video = document.getElementById("cameraVideo");
+        var preview = document.getElementById("foodPhotoPreview");
+        var idle = document.getElementById("scannerIdleMsg");
+
+        video.style.display = "none";
+        idle.style.display = "none";
 
         var reader = new FileReader();
         reader.onload = function () {
-          var img = document.getElementById("foodPhotoPreview");
-          img.src = reader.result;
-          img.style.display = "block";
+          preview.src = reader.result;
+          preview.style.display = "block";
         };
         reader.readAsDataURL(file);
+
         runScanAnimation(file.name);
       });
 
@@ -1572,7 +2136,7 @@
           carbSum += Number(m.carb) || 0;
           fatSum += Number(m.fat) || 0;
           mealsHtml +=
-            '<div class="item-row">' +
+            '<div class="row-item">' +
             '<div><strong>' + m.name + '</strong> — <span style="color:#38bdf8;font-weight:700;">' + m.cal + ' kcal</span>' +
             '<div class="kpi-sub">Protein: ' + m.pro + 'g • Carbs: ' + m.carb + 'g • Fats: ' + m.fat + 'g</div>' +
             '<div class="kpi-sub">' + (m.notes || "") + '</div></div>' +
@@ -1580,10 +2144,10 @@
             '</div>';
         }
 
-        document.getElementById("ovCal").textContent = calSum + " kcal";
-        document.getElementById("ovGoal").textContent = "Goal: " + state.goal + " kcal";
-        document.getElementById("ovPro").textContent = proSum + " g";
-        document.getElementById("ovMacros").textContent = "Carbs: " + carbSum + "g • Fats: " + fatSum + "g";
+        document.getElementById("kpiCal").textContent = calSum + " kcal";
+        document.getElementById("kpiGoal").textContent = "Goal: " + state.goal + " kcal";
+        document.getElementById("kpiPro").textContent = proSum + " g";
+        document.getElementById("kpiMacros").textContent = "Carbs: " + carbSum + "g • Fats: " + fatSum + "g";
         document.getElementById("mealEntriesList").innerHTML =
           mealsHtml || '<div class="kpi-sub">Abhi 0 meals save hain — scan ya form se meal add karein.</div>';
 
@@ -1597,7 +2161,7 @@
           var ex = dayObj.exercises[s];
           if (ex.done) doneCount++;
           splitHtml +=
-            '<div class="item-row">' +
+            '<div class="row-item">' +
             '<div><input type="checkbox" ' + (ex.done ? "checked" : "") + ' onchange="toggleSplitEx(' + ex.id + ')" /> ' +
             '<span class="' + (ex.done ? "done" : "") + '"><strong>' + ex.name + '</strong> (' + ex.sets + ')</span></div>' +
             '<button type="button" class="btn-del" onclick="deleteSplitEx(' + ex.id + ')">Delete</button>' +
@@ -1613,7 +2177,7 @@
           var est = Math.round(st.kg * (1 + st.reps / 30));
           if (est > best1RM) best1RM = est;
           strengthHtml +=
-            '<div class="item-row">' +
+            '<div class="row-item">' +
             '<div><strong>' + st.lift + '</strong> — ' + st.kg + ' kg × ' + st.reps + ' reps' +
             '<div class="kpi-sub">Estimated 1RM: ~' + est + ' kg • Volume: ' + (st.kg * st.reps) + ' kg</div></div>' +
             '<button type="button" class="btn-del" onclick="deleteStrength(' + st.id + ')">Delete</button>' +
@@ -1622,12 +2186,12 @@
         document.getElementById("strengthList").innerHTML =
           strengthHtml || '<div class="kpi-sub">Abhi 0 strength sets logged hain.</div>';
 
-        document.getElementById("ovSplit").textContent = doneCount + " / " + dayObj.exercises.length + " Done";
-        document.getElementById("ovStrength").textContent =
+        document.getElementById("kpiSplit").textContent = doneCount + " / " + dayObj.exercises.length + " Done";
+        document.getElementById("kpiStrength").textContent =
           state.strength.length ? ("Best Est. 1RM: ~" + best1RM + " kg") : "Est. 1RM Best: —";
       }
 
-      syncExerciseList();
+      syncExerciseDropdown(0);
 
       var lastEmail = "";
       try {
